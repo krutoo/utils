@@ -13,6 +13,7 @@ export * from './use-mounted.ts';
 export * from './use-stable-callback.ts';
 export * from './use-storage-item.ts';
 export * from './use-transition-status.ts';
+export * from './use-shallow-memo.ts';
 
 // web api
 export * from './dom/intersection-observer-context.ts';

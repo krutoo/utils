@@ -1,0 +1,66 @@
+export const meta = {
+  category: 'React',
+  title: 'useShallowMemo',
+};
+
+# `useShallowMemo`
+
+Hook that returns the given value and updates the memoized value only when it is not shallow equal to the previous one.
+
+Works like `useMemo` but without a dependencies array: the value itself is compared with the previous one.
+
+### Usage
+
+```tsx
+import { useShallowMemo } from '@krutoo/utils/react';
+
+function App({ user }) {
+  // user may be a new object on each render,
+  // but the hook will return the previous value if it is shallow equal
+  const stableUser = useShallowMemo(user);
+
+  // ...
+}
+```
+
+### Use cases
+
+It is useful when a component receives object or array props that are recreated on each parent render but contain the same values.
+
+Passing such props directly to effects or memoized components causes unnecessary reruns. `useShallowMemo` keeps the reference stable until the value changes shallowly.
+
+```tsx
+import { useEffect } from 'react';
+import { useShallowMemo } from '@krutoo/utils/react';
+
+interface Props {
+  filters: { status: string; search: string };
+}
+
+function UsersList({ filters }: Props) {
+  const stableFilters = useShallowMemo(filters);
+
+  useEffect(() => {
+    // will not rerun when filters is recreated with the same values
+    loadUsers(stableFilters);
+  }, [stableFilters]);
+
+  // ...
+}
+```
+
+### Shallow equality
+
+Only own enumerable keys of the first level are compared, using `Object.is`.
+
+That means nested objects and arrays are compared by reference: if a nested value is recreated, the hook returns a new value even when the content is the same.
+
+```ts
+const first = { nested: { id: 1 } };
+const second = { nested: { id: 1 } };
+
+// false because nested objects have different references
+isShallowEqual(first, second);
+```
+
+For primitives and other non-object values the hook behaves like `Object.is`: the same value is kept and a different one is returned as is.
