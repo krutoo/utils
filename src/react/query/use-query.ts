@@ -7,12 +7,11 @@ import type { Query, UseQueryOptions, UseQueryReturn } from './types.ts';
 import { useQueryInstance } from './use-query-instance.ts';
 import { generateId } from './utils.ts';
 
+/** @internal */
 interface Dependencies<T> {
   instance: Query<T>;
   deps: DependencyList;
-
-  // @todo replace by disabled for consistency between hooks in this library?
-  enabled: boolean;
+  disabled: boolean | undefined;
 }
 
 /**
@@ -23,7 +22,7 @@ interface Dependencies<T> {
  * @returns State of query: data, error status and more.
  */
 export function useQuery<T>(
-  { key: keyProp, query, enabled = true }: UseQueryOptions<T>,
+  { key: keyProp, query, disabled }: UseQueryOptions<T>,
   deps: DependencyList = zeroDeps,
 ): UseQueryReturn<T> {
   const key = useMemo(() => keyProp ?? generateId('query:'), [keyProp]);
@@ -35,7 +34,7 @@ export function useQuery<T>(
   const depsRef = useRef<Dependencies<T> | null>(null);
 
   const invalidate = useStableCallback(() => {
-    if (!enabled) {
+    if (disabled) {
       return;
     }
 
@@ -43,7 +42,7 @@ export function useQuery<T>(
   });
 
   useIsomorphicLayoutEffect(() => {
-    if (!enabled) {
+    if (disabled) {
       return;
     }
 
@@ -58,23 +57,23 @@ export function useQuery<T>(
     return () => {
       instance.events.removeEventListener('changed', onChanged);
     };
-  }, [enabled, instance]);
+  }, [disabled, instance]);
 
   useIsomorphicLayoutEffect(() => {
     const prev = depsRef.current;
 
     depsRef.current = {
       instance,
-      enabled,
+      disabled,
       deps,
     };
 
-    if (!enabled) {
+    if (disabled) {
       return;
     }
 
     const changed = prev !== null && !isShallowEqual(deps, prev.deps);
-    const connecting = prev === null || prev.instance !== instance || !prev.enabled;
+    const connecting = prev === null || prev.instance !== instance || prev.disabled;
 
     if (connecting) {
       instance.tryExecute(query).catch(() => {});

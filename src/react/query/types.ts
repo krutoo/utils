@@ -19,8 +19,8 @@ export interface UseQueryOptions<T> {
   /** Query implementation. */
   query: (ctx: QueryContext<T>) => Promise<T>;
 
-  /** If false is passed the request will not be executed. */
-  enabled?: boolean;
+  /** If `true` is passed the request will not be executed. */
+  disabled?: boolean;
 }
 
 /** Return value type of `useQuery` hook. */
