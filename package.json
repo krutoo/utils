@@ -26,12 +26,12 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": ">=24.14.0",
+      "version": ">=24.22",
       "onFail": "error"
     },
     "packageManager": {
       "name": "npm",
-      "version": ">=10.9.3",
+      "version": ">=11.19",
       "onFail": "error"
     }
   },
