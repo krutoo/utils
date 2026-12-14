@@ -1,0 +1,25 @@
+export const meta = {
+  category: 'Misc',
+  title: 'isObject',
+};
+
+# `isObject`
+
+Returns `true` if the given object is not a JS primitive, `false` otherwise.
+
+```ts
+import { isObject } from '@krutoo/utils';
+
+console.log(isObject({})); // true
+console.log(isObject([])); // true
+console.log(isObject(() => {})); // true ("callable" object)
+
+// false
+console.log(isObject(null));
+console.log(isObject(undefined));
+console.log(isObject(true));
+console.log(isObject(1));
+console.log(isObject(2n));
+console.log(isObject('3'));
+console.log(isObject(Symbol()));
+```

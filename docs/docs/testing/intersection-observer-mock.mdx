@@ -5,7 +5,7 @@ export const meta = {
 
 # `IntersectionObserverMock`
 
-Mock-implementation of `IntersectionObserver` with ability of simulating intersections programmatically.
+Mock-implementation of `IntersectionObserver` with the ability to simulate intersections programmatically.
 
 ### Basic usage
 
@@ -22,8 +22,8 @@ observer.disconnect();
 
 // ...somewhere in your tests
 observer.simulateIntersection([
-  // all entry properties except `target` is optional
-  // properties that is not provided will be filled by mocks
+  // all entry properties except `target` are optional
+  // properties that are not provided will be filled by mocks
   {
     target: document.querySelector('#my-widget'),
     isIntersecting: false,
@@ -33,7 +33,7 @@ observer.simulateIntersection([
 
 ### Typical unit-test
 
-Here is an example of unit test with `IntersectionObserverMock`. For implementation `useIntersection` is used:
+Here is an example of a unit test with `IntersectionObserverMock`. It uses the `useIntersection` implementation:
 
 ```tsx
 import { IntersectionObserverContext, useIntersection } from '@krutoo/utils/react';
@@ -57,7 +57,7 @@ function MyComponent({ onChange }) {
 
 describe('MyComponent', () => {
   test('should call onChange on intersection change', () => {
-    const observer = new ResizeObserverMock(() => {});
+    const observer = new IntersectionObserverMock(() => {});
 
     const context = {
       getObserver(callback: IntersectionObserverCallback) {
@@ -90,5 +90,5 @@ describe('MyComponent', () => {
 });
 ```
 
-As you can see, mock includes chainable `addCallback` method.
-You can use it to provide one observer for multiple components during test.
+As you can see, the mock includes a chainable `addCallback` method.
+You can use it to provide one observer for multiple components during a test.

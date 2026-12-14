@@ -5,13 +5,13 @@ export const meta = {
 
 # `useMutation`
 
-Simple analog of `useMutation` from TanStack. Made for educational purposes.
+A simple analog of `useMutation` from TanStack. Made for educational purposes.
 
 ### Basic usage
 
-Hook `useMutation` allows you to pushing data change to any source (HTTP api, GraphQL, RPC, etc.).
+The `useMutation` hook allows you to push data changes to any source (HTTP API, GraphQL, RPC, etc.).
 
-Just provide `mutation` function that takes any payload and returns `Promise`.
+Just provide a `mutation` function that takes any payload and returns a `Promise`.
 
 ```tsx
 import { type FormEvent } from 'react';
@@ -37,7 +37,7 @@ export default function Example() {
     });
   };
 
-  // 4) render UI depends on mutation state:
+  // 4) render UI depending on mutation state:
   if (mutation.status === 'pending') {
     return <>Loading...</>;
   }
@@ -58,24 +58,24 @@ export default function Example() {
 
 ### Using "Query manager"
 
-By default all queries/mutations will stored in component state.
+By default, all queries/mutations will be stored in component state.
 
-You can wrap your application to `QueryManager` implementation to control how to store mutations data.
+You can wrap your application in a `QueryManager` implementation to control how mutations data is stored.
 
-Package provides `MemoryQueryManager` - simple implementation of `QueryManager` interface that stores all data in memory.
+The package provides `MemoryQueryManager` - a simple implementation of the `QueryManager` interface that stores all data in memory.
 
 ```tsx
 import { createRoot } from 'react-dom/client';
-import { MemoryQueryManager, QueryMangerProvider } from '@krutoo/utils/react';
+import { MemoryQueryManager, QueryMangerContext } from '@krutoo/utils/react';
 import { App } from '#components/app';
 
 const manager = new MemoryQueryManager();
 
 createRoot(document.querySelector('#root')!).render(
-  <QueryMangerProvider manager={manager}>
+  <QueryMangerContext manager={manager}>
     <App />
-  </QueryMangerProvider>,
+  </QueryMangerContext>,
 );
 ```
 
-TODO example of connecting `useMutation` to Redux through `QueryMangerProvider`
+TODO example of connecting `useMutation` to Redux through `QueryMangerContext`

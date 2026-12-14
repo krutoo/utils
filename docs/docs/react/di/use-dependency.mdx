@@ -5,7 +5,7 @@ export const meta = {
 
 # `useDependency`
 
-React hook that resolves some component (not UI component) from DI container, provided by special context.
+React hook that resolves a component (not a UI component) from a DI container provided by a special context.
 
 You can read more about DI container here: [DI overview](/utils/di/overview)
 
@@ -34,9 +34,9 @@ function App() {
 
 ### Provider of DI-container
 
-Hook `useDependency` will throw error if component is not wrapped by `ContainerContext` by design.
+The `useDependency` hook will throw an error if a component is not wrapped by `ContainerContext`, by design.
 
-You can make this in your app' entrypoint:
+You can do this in your app's entrypoint:
 
 ```js
 import { createRoot } from 'react-dom/client';
@@ -59,7 +59,7 @@ createRoot(document.querySelector('#root')).render(
 
 There are situations where some internal part of an application is encapsulated and needs to use the context of a DI container.
 
-In this case, using the context within the application itself will not allow for separation of dependencies between the application itself and its internal subsystem.
+In this case, using the context within the application itself will not allow separating dependencies between the application and its internal subsystem.
 
 A custom context can be used for this separation. The `context` prop and `createDependencyHook` function can help with this.
 

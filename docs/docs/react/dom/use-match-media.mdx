@@ -5,7 +5,7 @@ export const meta = {
 
 # `useMatchMedia`
 
-Hook for state of media query matching.
+Hook for the state of media query matching.
 
 ```tsx
 import { useMatchMedia } from '@krutoo/utils/react';
@@ -19,16 +19,17 @@ function App() {
 
 ### Stateless mode
 
-If you want to observe media query without re-render your component when it changes,
+If you want to observe a media query without re-rendering your component when it changes,
 you can provide `mode` option with `stateless` value.
 
-This will result in the return value not being up to date so you can ignore it.
+This will result in the return value not being up to date, so you can ignore it.
 
-To listen changes you also can set callback to `onChange` option.
+To listen to changes, you can also set a callback for the `onChange` option.
 
-Callback provided to `onChange` also will be called after initialization.
+The callback provided to `onChange` will also be called after initialization.
 
 ```tsx
+import { useState } from 'react';
 import { useMatchMedia } from '@krutoo/utils/react';
 
 function App() {
@@ -41,25 +42,25 @@ function App() {
     },
   });
 
-  return desktop ? <DesktopApp /> : <MobileApp />;
+  return isDesktop ? <DesktopApp /> : <MobileApp />;
 }
 ```
 
 ### `MatchMediaContext`
 
-Under the hood this hook uses `MatchMediaContext` to create observer.
+Under the hood, this hook uses `MatchMediaContext` to create an observer.
 `MatchMediaContext` by default uses global `window.matchMedia`.
 
-But using global instance trough context gives you ability to _replace implementation whenever you want_.
+But using the global instance through context gives you the ability to _replace the implementation whenever you want_.
 
 It means that you can:
 
 - provide polyfill implementation for environments that don't support `matchMedia`;
 - provide implementation for SSR;
 - provide different implementations for different subtrees of your UI;
-- replace instance by mock in your unit tests.
+- replace the instance with a mock in your unit tests.
 
-For example next we will use [MediaQueryListMock](/utils/testing/media-query-list-mock):
+For example, next we will use [MediaQueryListMock](/utils/testing/media-query-list-mock):
 
 ```tsx
 import { MatchMediaContext, useMatchMedia } from '@krutoo/utils/react';
@@ -94,12 +95,12 @@ test('MyWidget should render message correctly', () => {
   expect(container.textContent).toBe('Mobile widget');
 
   act(() => {
-    mql.simulateResize({ matches: false });
+    mql.simulateChange({ matches: false });
   });
 
   expect(container.textContent).toBe('Desktop widget');
 });
 ```
 
-This example shows that you don't need to use environment that implements `matchMedia`.
+This example shows that you don't need to use an environment that implements `matchMedia`.
 So you can use [jsdom](https://github.com/jsdom/jsdom) for example.

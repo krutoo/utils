@@ -5,7 +5,7 @@ export const meta = {
 
 # `useIntersection`
 
-Hook for detection element intersections with viewport or other elements by [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API).
+Hook for detecting element intersections with the viewport or other elements using [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API).
 
 ```tsx
 import { useIntersection } from '@krutoo/utils/react';
@@ -29,15 +29,15 @@ function App() {
 
 ### Important: `threshold` and performance
 
-Each known option' changing will provide recreating observer.
+Changing any known option will recreate the observer.
 
-For `threshold` **shallow equality** check will be used because it can be array.
-In case you have `threshold` as array - try to provide stable array (constant or memoized).
+For `threshold`, a **shallow equality** check will be used because it can be an array.
+If you have `threshold` as an array, try to provide a stable array (constant or memoized).
 
 Will work but long arrays can cause performance issues:
 
 ```jsx
-// Each render hook will take new array
+// Each render the hook will receive a new array
 // So this value is "unstable"
 useIntersection(ref, callback, { threshold: [0.1, 0.2, 0.3] });
 ```
@@ -72,16 +72,16 @@ function App() {
 Under the hood this hook uses `IntersectionObserverContext` to create observer.
 `IntersectionObserverContext` by default uses global `window.IntersectionObserver`.
 
-But using global instance trough context gives you ability to _replace implementation whenever you want_.
+But using the global instance through context gives you the ability to _replace the implementation whenever you want_.
 
 It means that you can:
 
 - provide polyfill implementation for environments that don't support `IntersectionObserver`;
 - provide implementation for SSR;
 - provide different implementations for different subtrees of your UI;
-- replace instance by mock in your unit tests.
+- replace the instance with a mock in your unit tests.
 
-For example next we will use [IntersectionObserverMock](/utils/testing/intersection-observer-mock):
+For example, next we will use [IntersectionObserverMock](/utils/testing/intersection-observer-mock):
 
 ```tsx
 import { useRef } from 'react';
@@ -130,5 +130,5 @@ test('MyWidget should render message correctly', () => {
 });
 ```
 
-This example shows that you don't need to use environment that implements `IntersectionObserver` during testing.
+This example shows that you don't need to use an environment that implements `IntersectionObserver` during testing.
 So you can use [jsdom](https://github.com/jsdom/jsdom) for example.

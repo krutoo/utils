@@ -71,9 +71,9 @@ export default {
 
 ## CSS-modules
 
-[CSS-modules](https://github.com/css-modules/css-modules) enabled by default for files like `some.module.css` and `some.m.css`.
+[CSS-modules](https://github.com/css-modules/css-modules) are enabled by default for files like `some.module.css` and `some.m.css`.
 
-You can configure css-modules by provide `cssModules` option:
+You can configure CSS-modules by providing the `cssModules` option:
 
 ```js title="rspack.config.js"
 import { pluginCSS } from '@krutoo/utils/rspack';
@@ -92,9 +92,9 @@ export default {
 
 ## Rule insertion
 
-Under the hood this plugin adds item to `module.rules` in your configuration.
+Under the hood this plugin adds an item to `module.rules` in your configuration.
 
-You can configure how to add rule by set `ruleInsert` option:
+You can configure how the rule is added by setting the `ruleInsert` option:
 
 ```js title="rspack.config.js"
 import { pluginCSS } from '@krutoo/utils/rspack';
@@ -111,7 +111,7 @@ export default {
 
 ### Tip: TypeScript declarations for CSS-modules
 
-To provide information for the TypeScript about css-modules files,
+To provide TypeScript information about CSS-modules files,
 you can manually add type declarations like this:
 
 ```ts title="src/typings/css-modules.d.ts"
@@ -131,5 +131,5 @@ declare module '*.m.css' {
 }
 ```
 
-Or you can use ready declarations from this package as described here:
+Or you can use ready-made declarations from this package as described here:
 [Type declarations](/utils/typescript/overview)

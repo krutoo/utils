@@ -5,7 +5,7 @@ export const meta = {
 
 # Using DI utils
 
-With this library you can implement DI with next steps.
+With this library you can implement DI in the following steps.
 First we need to define our _tokens_:
 
 ```ts title="./src/app/token.ts"
@@ -17,7 +17,7 @@ export const TOKEN = {
 };
 ```
 
-Then we need to define "providers" - functions that returns component implementation:
+Then we need to define "providers" - functions that return component implementations:
 
 ```ts title="./src/app/providers.ts"
 import type { Resolve } from '@krutoo/utils/di';
@@ -42,7 +42,7 @@ Don't do this! This will turn your container into a _service locator_, which is 
 
 ---
 
-And now we need to create container and fill it by providers:
+And now we need to create a container and fill it with providers:
 
 ```ts title="./src/app/container.ts"
 import { createContainer } from '@krutoo/utils/di';
@@ -59,7 +59,7 @@ export function createAppContainer() {
 }
 ```
 
-Finally you can get components from container in any order and each component will automatically resolves its dependencies.
+Finally, you can get components from the container in any order, and each component will automatically resolve its dependencies.
 
 ```ts title="./src/index.ts"
 import { createAppContainer } from '#app/container';
@@ -74,6 +74,6 @@ const response = await client.get('/api/user/me');
 
 In this code `client` will automatically have type `HttpClient` because we use `TOKEN.client` to get it.
 
-Error will thrown if container has not bound providers for this token or some dependencies missed.
+An error will be thrown if the container has no providers bound for this token or some dependencies are missing.
 
-A repeated attempt to resolve a component from a container will return exactly the same instance that was created once during the first attempt to resolve it.
+A repeated attempt to resolve a component from a container will return exactly the same instance that was created during the first attempt to resolve it.

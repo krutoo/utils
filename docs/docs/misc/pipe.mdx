@@ -1,0 +1,23 @@
+export const meta = {
+  category: 'Misc',
+  title: 'pipe',
+};
+
+# `pipe`
+
+_Higher-order function_ that returns a new function that calls the given functions from left to right
+and passes the result of the previous one to the next.
+
+### Usage
+
+```ts
+import { pipe } from '@krutoo/utils';
+
+const formatSquareSum = pipe(
+  (a, b) => a + b,
+  sum => sum * sum,
+  square => `Square sum is ${square}`,
+);
+
+formatSquareSum(3, 5); // Square sum is 64
+```

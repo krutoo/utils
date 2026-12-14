@@ -5,11 +5,11 @@ export const meta = {
 
 # `useDependentRef`
 
-Hook for defining Ref object that changes when `deps` is changed.
+Hook for defining a ref object that changes when `deps` changes.
 
-When any `deps` changed, new ref object will returned from hook but `current` value will be same.
+When any of `deps` changes, a new ref object will be returned from the hook, but the `current` value will remain the same.
 
-This is useful when you fills your ref by condition and wants to rerun some effects.
+This is useful when you fill your ref conditionally and want to rerun some effects.
 
 ### Usage
 
@@ -55,11 +55,11 @@ function MyComponent({ visible }: { visible: boolean }) {
 }
 ```
 
-In this example, if you first render the component with a `visible={false}` and then re-render with `visible={false}`, your observer will not work.
+In this example, if you first render the component with `visible={false}` and then re-render with `visible={true}`, your observer will not work.
 
-This is because effect on first gets null from ref.
+This is because the effect on the first render gets `null` from the ref.
 
-Also it is wrong to place `ref.current` to effect deps like this:
+It is also wrong to place `ref.current` in the effect dependencies like this:
 
 ```tsx
 const ref = useRef<HTMLDivElement>(null);
@@ -71,7 +71,7 @@ useEffect(() => {
 // ...
 ```
 
-You can add `ref` itself to deps and this is ok, but regular ref is stable and will not be changed between renders.
+You can add `ref` itself to the dependencies and this is ok, but a regular ref is stable and will not change between renders.
 
 Here the `useDependentRef` hook will help us - you can pass deps that cause ref object update (but not `ref.current` value).
 
@@ -79,7 +79,7 @@ Here the `useDependentRef` hook will help us - you can pass deps that cause ref 
 import { useDependentRef } from '@krutoo/utils/react';
 
 function MyComponent({ visible }: { visible: boolean }) {
-  // 1) we uses useDependentRef instead useRef
+  // 1) we use useDependentRef instead of useRef
   const ref = useDependentRef<HTMLDivElement>(null, [visible]);
 
   useEffect(() => {
@@ -94,7 +94,7 @@ function MyComponent({ visible }: { visible: boolean }) {
     observer.observe(element);
 
     return () => observer.unobserve(element);
-  }, [ref]); // 2) we should add ref to other hook's deps
+  }, [ref]); // 2) we should add ref to the other hook's deps
 
   if (!visible) {
     return null;

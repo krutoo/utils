@@ -1,0 +1,26 @@
+export const meta = {
+  category: 'Misc',
+  title: 'identity',
+};
+
+# `identity`
+
+Classic function from FP that returns its first argument. Yes, just like that.
+
+```ts
+import { identity } from '@krutoo/utils';
+
+identity(123); // 123
+identity(null); // null
+identity(undefined); // undefined
+
+const user = {
+  id: 123,
+};
+
+identity(user); // user
+```
+
+### Why?
+
+It is used as a stub, a default function in higher-order methods (for example, when filtering or sorting), or a neutral element in function composition.

@@ -13,7 +13,7 @@ import { findClosest } from '@krutoo/utils';
 
 const element = document.querySelector('#something');
 
-// element or null returns
+// returns element or null
 const closestTarget = findClosest(element, el => el.classList.contains('target'));
 ```
 
@@ -21,9 +21,9 @@ const closestTarget = findClosest(element, el => el.classList.contains('target')
 
 By default `findClosest` traverses DOM tree until predicate returns true or there is no `parentElement`.
 
-In some cases you may need to NOT mark element as suitable but also break loop and not search anymore.
+In some cases you may need to not mark the element as suitable, but also break the loop and not search anymore.
 
-For this cases you can use `needBreakLoop` option:
+For these cases you can use the `needBreakLoop` option:
 
 ```js
 const foundElement = findClosest(element, el => el.classList.contains('target'), {

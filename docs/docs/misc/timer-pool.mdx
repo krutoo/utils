@@ -1,0 +1,29 @@
+export const meta = {
+  category: 'Misc',
+  title: 'TimerPool',
+};
+
+# `TimerPool`
+
+Allows storing timers (`setTimeout`, `setInterval`, `requestAnimationFrame`) and clearing all registered timers.
+
+### Usage
+
+```ts
+import { TimerPool } from '@krutoo/utils';
+
+const timers = new TimerPool();
+
+// works exactly as globals:
+const timeoutId = timers.setTimeout(() => {}, 100);
+const intervalId = timers.setInterval(() => {}, 100);
+const rafId = timers.requestAnimationFrame(() => {});
+
+// works exactly as globals too:
+timers.clearTimeout(timeoutId);
+timers.clearInterval(intervalId);
+timers.cancelAnimationFrame(rafId);
+
+// resets all registered timers:
+timers.clearAll();
+```

@@ -7,8 +7,8 @@ export const meta = {
 
 Simple modern alternative to `webpack-node-externals`.
 
-This utility function marks all dependencies from node_modules as `external`.
-It means that such dependencies will not be included to bundle.
+This utility function marks all dependencies from `node_modules` as `external`.
+It means that such dependencies will not be included in the bundle.
 
 Typically it can be useful when you bundle server application for running in Node.js.
 
@@ -36,7 +36,7 @@ Tells Rspack how to import external dependency. By default it is `module`.
 
 ### Option `allow`
 
-To force add some dependencies to bundle you can use `allow` option:
+To force-add some dependencies to the bundle, you can use the `allow` option:
 
 ```js
 nodeExternals({
@@ -44,6 +44,6 @@ nodeExternals({
 });
 ```
 
-By default `css-loader` and `*.css` files allowed.
-Files from `css-loader` allowed because it injects some code into runtime.
-CSS files allowed to easy use styles from libraries like `overlay-scrollbars` or `@krutoo/showcase`.
+By default, `css-loader` and `*.css` files are allowed.
+Files from `css-loader` are allowed because it injects some code into the runtime.
+CSS files are allowed to make it easy to use styles from libraries like `overlay-scrollbars` or `@krutoo/showcase`.

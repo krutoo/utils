@@ -5,16 +5,16 @@ export const meta = {
 
 # `Lifecycle`
 
-React component for working with lifecycle trough event callbacks in props.
+React component for working with lifecycle through event callbacks in props.
 
 ### Basic usage
 
 When can this be useful? For example, when you output content inside a component that displays it conditionally
-and you want to declare information about actual mount as event handlers via props.
+and you want to declare handlers for actual mount events via props.
 
-It also useful when you want to react to mount through portals.
+It is also useful when you want to react to mount through portals.
 
-It can be a modal dialog component or something like.
+It can be a modal dialog component or something like that.
 
 ```tsx
 import { useState } from 'react';
@@ -45,4 +45,4 @@ function App() {
 - `onMount` - fires on mount (via `useEffect`);
 - `onUnmount` - fires on unmount (via `useEffect`);
 - `onMountSync` - fires on mount (via `useIsomorphicLayoutEffect`);
-- `onUnmountSync` - fires on mount (via `useIsomorphicLayoutEffect`);
+- `onUnmountSync` - fires on unmount (via `useIsomorphicLayoutEffect`);

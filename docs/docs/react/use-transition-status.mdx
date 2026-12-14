@@ -11,10 +11,10 @@ export const meta = {
   <UseTransitionStatusDemo />
 </div>
 
-Hook for split boolean state to create transitions.
+Hook for splitting a boolean state to create transitions.
 Useful for creating animations for reveal/hiding some content (modal windows, tooltips, popups etc.).
 
-This hook is universal alternative to [react-transition-group](https://github.com/reactjs/react-transition-group) functionality.
+This hook is a universal alternative to [react-transition-group](https://github.com/reactjs/react-transition-group) functionality.
 
 ### Usage
 
@@ -37,7 +37,7 @@ function MyWidget({ open }: MyWidgetProps) {
     return null;
   }
 
-  // use status to make animation of reveal/hiding
+  // use status to animate revealing/hiding
   return <div className={`widget widget-${status}`}>My Widget!</div>;
 }
 ```

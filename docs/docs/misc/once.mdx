@@ -1,0 +1,50 @@
+export const meta = {
+  category: 'Misc',
+  title: 'once',
+};
+
+# `once`
+
+Returns a function that calls the given function only once, caches the first call result, and returns it.
+
+```ts
+import { once } from '@krutoo/utils';
+
+const initApp = once(() => {
+  return { id: Math.random() };
+});
+
+const data = initApp();
+const data2 = initApp();
+
+console.log(data === data2); // true
+```
+
+### Use cases
+
+Useful when you need to calculate/create something once and use a single instance.
+
+Before:
+
+```ts
+import { Database } from '#app/db';
+
+let db;
+
+export function getDatabase() {
+  if (!db) {
+    db = new Database();
+  }
+
+  return db;
+}
+```
+
+After:
+
+```ts
+import { once } from '@krutoo/utils';
+import { Database } from '#app/db';
+
+export const getDatabase = once(() => new Database());
+```

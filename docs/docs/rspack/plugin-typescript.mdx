@@ -6,7 +6,7 @@ export const meta = {
 
 # `pluginTypeScript`
 
-Rspack plugin that adds support of TypeScript and modern JavaScript.
+Rspack plugin that adds support for TypeScript and modern JavaScript.
 
 ## Basic usage
 
@@ -25,11 +25,11 @@ export default {
 
 By default it adds rule to `module.rules` in your configuration for handling TypeScript source files. It uses `builtin:swc-loader` under the hood.
 
-Default rule uses regex to match next extensions: `js, jsx, ts, tsx, mts, cts`.
+The default rule uses a regex to match the following extensions: `js, jsx, ts, tsx, mts, cts`.
 
 Default rule also uses `automatic` React runtime in SWC config.
 
-You can change options for SWC by `swcLoaderOptions` option:
+You can change SWC options with the `swcLoaderOptions` option:
 
 ```js title="rspack.config.js"
 import { pluginTypeScript } from '@krutoo/utils/rspack';
@@ -49,7 +49,7 @@ export default {
 };
 ```
 
-You also can override any rule options by provide `ruleOverride`:
+You can also override any rule options by providing `ruleOverride`:
 
 ```js title="rspack.config.js"
 import { pluginTypeScript } from '@krutoo/utils/rspack';
@@ -70,7 +70,7 @@ export default {
 Plugin adds items to `resolve.extensions` in your configuration, by default `.jsx, .ts, .tsx, .mts, .cts` will be added.
 So you don't need to add `resolve.extensions` in your configuration.
 
-If you want to change extensions that will be added to config you can use `resolveExtensions` option:
+If you want to change the extensions that will be added to config, you can use the `resolveExtensions` option:
 
 ```js title="rspack.config.js"
 import { pluginTypeScript } from '@krutoo/utils/rspack';
@@ -85,17 +85,17 @@ export default {
 };
 ```
 
-If you can disable affecting `resolve.extensions` you can pass `false` to `resolveExtensions`.
+If you want to disable affecting `resolve.extensions`, you can pass `false` to `resolveExtensions`.
 
 ## Aliases by `tsconfig.json`
 
-It adds `resolve.tsConfig` in your configuration (if not provided) with path to `tsconfig.json` in project root.
+It adds `resolve.tsConfig` to your configuration (if not provided) with the path to `tsconfig.json` in the project root.
 
 ## Rule insertion
 
-Under the hood this plugin adds item to `module.rules` in your configuration.
+Under the hood this plugin adds an item to `module.rules` in your configuration.
 
-You can configure how to add rule by set `ruleInsert` option:
+You can configure how the rule is added by setting the `ruleInsert` option:
 
 ```js title="rspack.config.js"
 import { pluginTypeScript } from '@krutoo/utils/rspack';

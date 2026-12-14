@@ -7,7 +7,7 @@ export const meta = {
 
 Rspack plugin that defines variables as properties of `import.meta.env` during compile time.
 
-It's same as [EnvironmentPlugin](https://rspack.rs/plugins/webpack/environment-plugin) but instead `process.env.{key}` it defines `import.meta.env.{key}`.
+It's the same as [EnvironmentPlugin](https://rspack.rs/plugins/webpack/environment-plugin), but instead of `process.env.{key}` it defines `import.meta.env.{key}`.
 
 ### Usage
 
@@ -22,9 +22,21 @@ export default {
 };
 ```
 
+### Why not `EnvironmentPlugin`?
+
+`EnvironmentPlugin` defines "globals" like `process.env.SOME_VAR` but there is no `process.env` in browser environment.
+
+```ts
+// console
+console.log(process.env); // Uncaught ReferenceError: process is not defined
+```
+
+Despite the fact that `import.meta.env` also does not exist, [`import.meta`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import.meta) is a good abstract alternative place
+to define environment variables that don't tie you to the Node.js context.
+
 ### Tip: TypeScript definitions
 
-To provide information for the TypeScript about the variables provided by the plugin,
+To provide TypeScript information about the variables provided by the plugin,
 you can add type declarations like this:
 
 ```ts title="src/typings/import-meta.d.ts"

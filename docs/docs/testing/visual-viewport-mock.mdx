@@ -5,7 +5,7 @@ export const meta = {
 
 # `VisualViewportMock`
 
-Mock-implementation of `VisualViewport` with ability to control state programmatically.
+Mock-implementation of `VisualViewport` with the ability to control its state programmatically.
 
 Can be used in any runtime that implements `EventTarget` (browsers, Node.js, Deno, Bun...).
 
@@ -25,13 +25,13 @@ const viewport = new VisualViewportMock({
 });
 
 // ...somewhere in your tests
-// this method will cause dispatching `resize` event
+// this method will dispatch a `resize` event
 viewport.simulateResize({
   width: 320,
   height: 640,
 });
 
-// this method will cause dispatching `scroll` event
+// this method will dispatch a `scroll` event
 viewport.simulateScroll({
   width: 320,
   height: 640,

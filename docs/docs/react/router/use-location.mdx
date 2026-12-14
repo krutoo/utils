@@ -5,7 +5,7 @@ export const meta = {
 
 # `useLocation`
 
-React hook of state of current location provided by router.
+React hook for the state of the current location provided by the router.
 
 ### Usage
 
@@ -21,10 +21,10 @@ function ProfilePage() {
 
 ### Requirements
 
-You need to wrap your root component to special `RouterContext` to make router specific hooks working:
+You need to wrap your root component in a special `RouterContext` to make router-specific hooks work:
 
 ```tsx
-import { createRoot } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { RouterContext } from '@krutoo/utils/react';
 import { BrowserRouter } from '@krutoo/utils/router';
 import { App } from '#components/app';

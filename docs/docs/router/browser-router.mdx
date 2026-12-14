@@ -7,7 +7,7 @@ export const meta = {
 
 # `BrowserRouter`
 
-Package provides `BrowserRouter` - basic implementation of `Router` interface for controlling _client routing_ in browser.
+The package provides `BrowserRouter` - a basic implementation of the `Router` interface for controlling _client routing_ in the browser.
 
 <Callout>
   <Callout.Heading>SSR ready</Callout.Heading>
@@ -41,12 +41,12 @@ router.go(-1);
 
 ### React bindings
 
-Package provides some hooks and context for working with router in components.
+The package provides some hooks and context for working with the router in components.
 
-You need to wrap your root component to special `RouterContext` to make router specific hooks working:
+You need to wrap your root component in a special `RouterContext` to make router-specific hooks work:
 
 ```tsx
-import { createRoot } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { RouterContext } from '@krutoo/utils/react';
 import { BrowserRouter } from '@krutoo/utils/router';
 import { App } from '#components/app';
@@ -54,7 +54,7 @@ import { App } from '#components/app';
 // we use provided implementation here but you can use your own
 const router = new BrowserRouter();
 
-// to make it works you need to call connect
+// to make it work you need to call connect
 router.connect();
 
 createRoot(document.querySelector('#root')).render(
@@ -97,7 +97,7 @@ function App() {
   }, [pathname]);
 
   // render current route
-  <>{currentRoute?.render()}</>;
+  return <>{currentRoute?.render()}</>;
 }
 ```
 
@@ -120,14 +120,14 @@ function ItemPage() {
 
 ### Using for SSR or SSG
 
-`BrowserRouter` can be used in Node.js (or other server environment: Deno, Bun etc.) to implement _Server Side Rendering_ or _Static Site Generation_.
+`BrowserRouter` can be used in Node.js (or other server environments: Deno, Bun, etc.) to implement _Server Side Rendering_ or _Static Site Generation_.
 
 You just don't call `connect()` method because under the hood it accesses browser APIs.
 
-Next example shows how you can implement SSR with React:
+The next example shows how you can implement SSR with React:
 
 ```tsx
-import { renderToString } from 'react-dom';
+import { renderToString } from 'react-dom/server';
 import { RouterContext } from '@krutoo/utils/react';
 import { BrowserRouter } from '@krutoo/utils/router';
 import express from 'express';
@@ -137,7 +137,7 @@ import { App } from '#components/app';
 const app = express();
 
 for (const route of ROUTES) {
-  app.get(ROUTES.path, (req, res) => {
+  app.get(route.path, (req, res) => {
     const router = new BrowserRouter({
       defaultLocation: { pathname: req.path },
     });
