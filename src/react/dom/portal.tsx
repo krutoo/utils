@@ -106,7 +106,7 @@ export function Portal(props: PortalProps): ReactNode {
 
     return () => {
       // IMPORTANT: must read propsRef.current inside cleanup function
-      // eslint-disable-next-line react-hooks/exhaustive-deps
+      // eslint-disable-next-line @eslint-react/exhaustive-deps
       const { cleanup: cleanupInit } = propsRef.current;
 
       let cleanup = cleanupInit;

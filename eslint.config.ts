@@ -7,6 +7,7 @@ const config: Config[] = [
     rules: {
       // any is widely used in this project but it is justified
       '@typescript-eslint/no-explicit-any': 'off',
+      '@eslint-react/no-context-provider': 'off',
     },
   },
   {
