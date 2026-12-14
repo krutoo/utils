@@ -36,7 +36,7 @@ export function Lifecycle(props: LifecycleProps): ReactNode {
     propsRef.current.onMountSync?.();
 
     return () => {
-      // eslint-disable-next-line react-hooks/exhaustive-deps
+      // eslint-disable-next-line @eslint-react/exhaustive-deps
       propsRef.current.onUnmountSync?.();
     };
   }, [propsRef]);
@@ -45,7 +45,7 @@ export function Lifecycle(props: LifecycleProps): ReactNode {
     propsRef.current.onMount?.();
 
     return () => {
-      // eslint-disable-next-line react-hooks/exhaustive-deps
+      // eslint-disable-next-line @eslint-react/exhaustive-deps
       propsRef.current.onUnmount?.();
     };
   }, [propsRef]);

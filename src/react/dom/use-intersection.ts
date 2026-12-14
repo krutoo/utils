@@ -105,7 +105,7 @@ export function useIntersection<T extends Element>(
     // stable:
     callbackRef,
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
     ...extraDeps,
   ]);
 }

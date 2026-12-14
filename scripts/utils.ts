@@ -12,37 +12,24 @@ export function normalizePathname(pathname: string): string {
 }
 
 /**
- * Runs shell script using `spawn`.
- * @param cmd Command to run.
- * @returns Promise that resolves when process closed.
+ * Runs given shell command and resolves when it exits with code 0.
+ * @param command Command line.
  */
-export function $(cmd: string): Promise<void> {
-  return new Promise((done, fail) => {
-    const child = spawn(cmd, {
-      stdio: 'inherit',
-      shell: true,
-      env: { ...process.env, FORCE_COLOR: '3' },
-    });
+export function $(command: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, { stdio: 'inherit', shell: true });
 
-    const handleSigint = () => child.kill();
-
-    process.on('SIGINT', handleSigint);
-
-    child.on('error', error => {
-      process.off('SIGINT', handleSigint);
-      fail(error);
-    });
-
-    child.on('close', (code, signal) => {
-      process.off('SIGINT', handleSigint);
-
+    child.once('error', reject);
+    child.once('close', (code, signal) => {
       if (code === 0) {
-        done();
-      } else {
-        fail(
-          new Error(signal ? `Process closed, signal: ${signal}` : `Process exited, code: ${code}`),
-        );
+        return resolve();
       }
+
+      const message = signal
+        ? `"${command}" killed by ${signal}`
+        : `"${command}" exited with code ${code}`;
+
+      reject(Error(message));
     });
   });
 }

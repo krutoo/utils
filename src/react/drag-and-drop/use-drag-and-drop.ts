@@ -64,7 +64,7 @@ export function useDragAndDrop<T extends HTMLElement>(
     handleDrop,
     pluginsRef,
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
     ...extraDeps,
   ]);
 }

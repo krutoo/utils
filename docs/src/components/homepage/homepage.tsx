@@ -52,10 +52,12 @@ export function Homepage() {
       y: canvas.height / 2,
     };
 
-    window.addEventListener('mousemove', event => {
+    const handleMouseMove = (event: MouseEvent) => {
       mouse.x = event.clientX;
       mouse.y = event.clientY;
-    });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
 
     const demoCtx = {
       canvas,
@@ -90,6 +92,7 @@ export function Homepage() {
 
     return () => {
       enabled = false;
+      window.removeEventListener('mousemove', handleMouseMove);
     };
   }, [size, colorScheme]);
 

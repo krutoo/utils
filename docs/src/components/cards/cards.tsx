@@ -46,6 +46,11 @@ const MAIN_SECTIONS = [
     title: 'DOM',
     description: 'Browser utilities',
   },
+  {
+    href: withPublicPath('./testing/overview'),
+    title: 'Testing',
+    description: 'Useful mock implementations',
+  },
 ];
 
 export function CardLayout({ children }: { children?: ReactNode }): ReactNode {
