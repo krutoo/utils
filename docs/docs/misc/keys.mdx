@@ -5,7 +5,7 @@ export const meta = {
 
 # `keys`
 
-Returns generator that iterates over each unique own key of all given objects.
+Returns a generator that iterates over each unique own enumerable key of all given objects.
 
 ### Usage
 
@@ -25,7 +25,7 @@ for (const key of keys(a, b, c)) {
 // logs: foo, bar, baz
 ```
 
-You also can create array from iterator:
+You can also create an array from the iterator:
 
 ```ts
 import { keys } from '@krutoo/utils';
@@ -37,7 +37,7 @@ const c = { bar: 4, baz: 5 };
 const allKeys = [...keys(a, b, c)]; // foo, bar, baz
 ```
 
-It works for single object:
+It works for a single object:
 
 ```ts
 import { keys } from '@krutoo/utils';

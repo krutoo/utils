@@ -5,7 +5,7 @@ export const meta = {
 
 # `pluginRawImport`
 
-Rspack plugin that that allows importing file source as a string.
+Rspack plugin that allows importing file source as a string.
 
 You can import source text by `?raw` query:
 
@@ -53,7 +53,7 @@ export default {
 };
 ```
 
-If you want to disable importing source by query you can pass `byQuery: false`.
+If you want to disable importing source by query, you can pass `byQuery: false`.
 
 ### By import attribute
 
@@ -78,13 +78,13 @@ export default {
 };
 ```
 
-If you want to disable importing source by query you can pass `byImportAttr: false`.
+If you want to disable importing source by import attribute, you can pass `byImportAttr: false`.
 
 ### Rule insertion
 
-Under the hood this plugin adds item to `module.rules` in your configuration.
+Under the hood this plugin adds an item to `module.rules` in your configuration.
 
-You can configure how to add rule by set `ruleInsert` option:
+You can configure how the rule is added by setting the `ruleInsert` option:
 
 ```js title="rspack.config.js"
 import { pluginRawImport } from '@krutoo/utils/rspack';

@@ -9,9 +9,9 @@ Declarative component for using React [portals](https://react.dev/reference/reac
 
 ### Basic usage
 
-By default all Portal's children will be rendered into a new `div` in the end of the `document.body`.
+By default, all `Portal` children will be rendered into a new `div` at the end of `document.body`.
 
-New `div` will be created when Portal is mounted and removed from DOM when Portal will unmounted.
+A new `div` will be created when `Portal` is mounted and removed from the DOM when `Portal` is unmounted.
 
 ```tsx
 import { useState } from 'react';
@@ -37,7 +37,7 @@ function App() {
 
 ### Target container
 
-You can specify element to render into by defining `container` prop, it may be element or function.
+You can specify the element to render into by defining the `container` prop; it may be an element or a function.
 
 ```tsx
 import { useState } from 'react';
@@ -62,11 +62,11 @@ function App() {
 
 ### Connect
 
-By default if container is not connected to the document yet - `document.body.appendChild(container)` will be called.
+By default, if the container is not connected to the document yet, `document.body.appendChild(container)` will be called.
 
-You can disable it behavior by setting `connect={false}`.
+You can disable this behavior by setting `connect={false}`.
 
-You can also can specify custom `connect` implementation as function that receives `container`.
+You can also specify a custom `connect` implementation as a function that receives `container`.
 
 ```tsx
 import { useState } from 'react';
@@ -91,11 +91,11 @@ function App() {
 
 ### Cleanup
 
-By default when `Portal` component unmounts, it removes created container element from document.
+By default, when the `Portal` component unmounts, it removes the created container element from the document.
 
-If custom container was specified - nothing will be done.
+If a custom container was specified, nothing will be done.
 
-If you want to clean up custom container, just pass true to `cleanup` prop.
+If you want to clean up a custom container, just pass `true` to the `cleanup` prop.
 
 ```tsx
 import { useState } from 'react';

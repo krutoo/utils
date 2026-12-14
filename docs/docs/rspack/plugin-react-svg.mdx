@@ -5,7 +5,7 @@ export const meta = {
 
 # `pluginReactSVG`
 
-Rspack plugin that adds support of importing `.svg` files as React-components.
+Rspack plugin that adds support for importing `.svg` files as React components.
 It uses `@svgr/webpack` so this package should be installed in your project.
 
 The `@svgr/webpack` is optional peer dependency of this package, so you need to install it.
@@ -14,7 +14,7 @@ The `@svgr/webpack` is optional peer dependency of this package, so you need to 
 npm install --save-dev @svgr/webpack
 ```
 
-You can use this plugin like regular plugins.
+You can use this plugin like other Rspack plugins.
 
 ```js title="rspack.config.js"
 import { pluginReactSVG } from '@krutoo/utils/rspack';
@@ -29,9 +29,9 @@ export default {
 
 ### Rule insertion
 
-Under the hood this plugin adds item to `module.rules` in your configuration.
+Under the hood this plugin adds an item to `module.rules` in your configuration.
 
-You can configure how to add rule by set `ruleInsert` option:
+You can configure how the rule is added by setting the `ruleInsert` option:
 
 ```js title="rspack.config.js"
 import { pluginReactSVG } from '@krutoo/utils/rspack';
@@ -48,7 +48,7 @@ export default {
 
 ### Tip: TypeScript definitions
 
-To provide information for the TypeScript about imported React-components from svg-files,
+To provide TypeScript information about imported React components from SVG files,
 you can manually add type declarations like this:
 
 ```ts title="src/typings/react-svg.d.ts"
@@ -61,5 +61,5 @@ declare module '*.svg' {
 }
 ```
 
-Or you can use ready declarations from this package as described here:
+Or you can use ready-made declarations from this package as described here:
 [Type declarations](/utils/typescript/overview)

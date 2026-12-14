@@ -5,7 +5,7 @@ export const meta = {
 
 # `randomFloat`
 
-Returns float random value between `min` and `max`.
+Returns a random float value between `min` and `max`.
 
 ```ts
 import { randomFloat } from '@krutoo/utils';
@@ -13,15 +13,15 @@ import { randomFloat } from '@krutoo/utils';
 randomFloat(0.2, 0.5); // float number in range 0.2-0.5
 ```
 
-Under the hood the `Math.random()` is used.
+Under the hood, `Math.random()` is used.
 
-If you want to create you own `randomFloat` with custom `random` function you can use `createRandomFloat`:
+If you want to create your own `randomFloat` with a custom `random` function, you can use `createRandomFloat`:
 
 ```ts
 import { createRandomFloat } from '@krutoo/utils';
 
-// customRandom should return number in range from 0 to 1
-const = randomFloat = createRandomFloat(customRandom);
+// customRandom should return a number in the range from 0 to 1
+const randomFloat = createRandomFloat(customRandom);
 
 randomFloat(0.2, 0.5); // float number in range 0.2-0.5
 ```

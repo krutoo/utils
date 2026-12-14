@@ -5,10 +5,10 @@ export const meta = {
 
 # `debounce`
 
-Returns _debounced_ version of given function.
-The result function, when called, will only call the original function when `timeout` is reached.
+Returns a _debounced_ version of the given function.
+The resulting function, when called, will only call the original function when `timeout` is reached.
 
-The most common place to use debounces in the frontend is a request to the server when entering characters in the search field
+The most common place to use debounce in the frontend is a request to the server when typing in the search field.
 
 ```ts
 import { debounce } from '@krutoo/utils';
@@ -21,6 +21,6 @@ const handleInput = debounce(event => {
   fetchSuggestions(event.target.value);
 }, 500);
 
-// fetchSuggestions will be executed 500ms after user has stopped typing
+// fetchSuggestions will be executed 500ms after the user stops typing
 field.addEventListener('input', handleInput);
 ```

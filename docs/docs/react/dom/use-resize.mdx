@@ -5,7 +5,7 @@ export const meta = {
 
 # `useResize`
 
-Hook that provides ability to listen element resizing.
+Hook that provides the ability to listen for element resizing.
 
 ```tsx
 import { useRef } from 'react';
@@ -24,19 +24,19 @@ function App() {
 
 ### `ResizeObserverContext`
 
-Under the hood this hook uses `ResizeObserverContext` to create observer.
+Under the hood, this hook uses `ResizeObserverContext` to create an observer.
 `ResizeObserverContext` by default uses global `window.ResizeObserver`.
 
-But using global instance trough context gives you ability to _replace implementation whenever you want_.
+But using the global instance through context gives you the ability to _replace the implementation whenever you want_.
 
 It means that you can:
 
 - provide polyfill implementation for environments that don't support `ResizeObserver`;
 - provide implementation for SSR;
 - provide different implementations for different subtrees of your UI;
-- replace instance by mock in your unit tests.
+- replace the instance with a mock in your unit tests.
 
-For example next we will use [ResizeObserverMock](/utils/testing/resize-observer-mock):
+For example, next we will use [ResizeObserverMock](/utils/testing/resize-observer-mock):
 
 ```tsx
 import { useRef, useState } from 'react';
@@ -92,5 +92,5 @@ test('MyWidget should render message about width', () => {
 });
 ```
 
-This example shows that you don't need to use environment that implements `ResizeObserver` during testing.
+This example shows that you don't need to use an environment that implements `ResizeObserver` during testing.
 So you can use [jsdom](https://github.com/jsdom/jsdom) for example.

@@ -21,13 +21,13 @@ function App() {
 }
 ```
 
-### Why is naming a hook "useIsClient/useIsBrowser" wrong?
+### Why is naming a hook `useIsClient`/`useIsBrowser` wrong?
 
-This is because with right implementation you will receive `false` on first render on client (in browser) but actually your code already runs on client.
+This is because with the right implementation you will receive `false` on the first render on the client (in the browser), but actually your code already runs on the client.
 
-Wrong implementation will return `true` exactly when code runs on client but it is not SSR friendly because result is unstable between server and client.
+The wrong implementation will return `true` exactly when the code runs on the client, but it is not SSR-friendly because the result is unstable between the server and the client.
 
-Here is an example of hook that is bad for SSR:
+Here is an example of a hook that is bad for SSR:
 
 ```ts
 export function useIsClient() {

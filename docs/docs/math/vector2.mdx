@@ -19,7 +19,7 @@ const vector = new Vector2(10, 20);
 
 #### `of`
 
-Creates new vector by `x` and `y`.
+Creates a new vector from `x` and `y`.
 
 ```ts
 const vector = Vector2.of(10, 20);
@@ -27,7 +27,7 @@ const vector = Vector2.of(10, 20);
 
 #### `from`
 
-Creates new vector from object that implements `{ x: number; y: number }`.
+Creates a new vector from an object that implements `{ x: number; y: number }`.
 
 ```ts
 const vector = Vector2.from({ x: 10, y: 20 });
@@ -37,7 +37,7 @@ const vector = Vector2.from({ x: 10, y: 20 });
 
 #### `setX`
 
-Changes `x` coordinate.
+Changes the `x` coordinate.
 
 > This method is mutable
 
@@ -49,7 +49,7 @@ vector.setX(99);
 
 #### `setY`
 
-Changes `y` coordinate.
+Changes the `y` coordinate.
 
 > This method is mutable
 
@@ -61,7 +61,7 @@ vector.setY(99);
 
 #### `addX`
 
-Adds value to the `x` coordinate.
+Adds a value to the `x` coordinate.
 
 > This method is mutable
 
@@ -73,7 +73,7 @@ vector.addX(99);
 
 #### `addY`
 
-Adds value to the `y` coordinate.
+Adds a value to the `y` coordinate.
 
 > This method is mutable
 
@@ -85,7 +85,7 @@ vector.addY(99);
 
 #### `subX`
 
-Subtracts value to the `x` coordinate.
+Subtracts a value from the `x` coordinate.
 
 > This method is mutable
 
@@ -97,7 +97,7 @@ vector.subX(99);
 
 #### `subY`
 
-Subtracts value to the `y` coordinate.
+Subtracts a value from the `y` coordinate.
 
 > This method is mutable
 
@@ -109,7 +109,7 @@ vector.subY(99);
 
 #### `add`
 
-Adds other vector.
+Adds another vector.
 
 > This method is mutable
 
@@ -122,7 +122,7 @@ vector1.add(vector2);
 
 #### `subtract`
 
-Subtracts other vector.
+Subtracts another vector.
 
 > This method is mutable
 
@@ -135,7 +135,7 @@ vector1.subtract(vector2);
 
 #### `scale`
 
-Scale vector by scalar.
+Scales the vector by a scalar.
 
 > This method is mutable
 
@@ -147,7 +147,7 @@ vector.scale(10);
 
 #### `normalize`
 
-Scales vector to make it length equal to 1.
+Scales the vector to make its length equal to 1.
 
 > This method is mutable
 
@@ -159,7 +159,7 @@ vector.normalize();
 
 #### `rotate`
 
-Rotates vector around origin by given radians.
+Rotates the vector around the origin by the given radians.
 
 > This method is mutable
 
@@ -172,7 +172,7 @@ vector.rotate(3);
 
 #### `rotateAround`
 
-Rotates vector around origin by given radians.
+Rotates the vector around the given pivot by the given radians.
 
 > This method is mutable
 
@@ -186,7 +186,7 @@ vector.rotateAround(pivot, 3);
 
 #### `getLength`
 
-Returns vector length.
+Returns the vector length.
 
 ```ts
 const vector = Vector2.of(10, 20);
@@ -196,7 +196,7 @@ vector.getLength(); // number
 
 #### `getDistance`
 
-Returns distance to other vector.
+Returns the distance to another vector.
 
 ```ts
 const vector1 = Vector2.of(10, 20);
@@ -207,7 +207,7 @@ vector1.getDistance(vector2); // number
 
 #### `equalsTo`
 
-Checks that vector is equal to other vector.
+Checks that the vector is equal to another vector.
 
 ```ts
 const vector1 = Vector2.of(10, 20);
@@ -218,11 +218,11 @@ vector1.equalsTo(vector2); // boolean
 
 #### `clone`
 
-Creates new copy of vector.
+Creates a new copy of the vector.
 
-Most of the methods are _mutable_ so it changes the instance.
+Most of the methods are _mutable_, so they change the instance.
 
-But you can use `clone()` to work in immutable manner.
+But you can use `clone()` to work in an immutable manner.
 
 ```ts
 const vector1 = Vector2.of(10, 20);
@@ -234,9 +234,9 @@ console.log(vector1.equalsTo(vector2)); // true
 
 #### `copy`
 
-Copies coordinate values from given vector like object.
+Copies coordinate values from the given vector-like object.
 
-Mutates instance.
+Mutates the instance.
 
 ```ts
 const vector = Vector2.of(10, 20);
@@ -248,7 +248,7 @@ console.log(vector.x, vector.y); // 9.9 11.5
 
 #### `toJSON`
 
-Returns plain object with vector coordinates.
+Returns a plain object with the vector coordinates.
 
 ```ts
 const vector = new Vector2(10, 20);
@@ -258,7 +258,7 @@ console.log(vector.toJSON()); // { x: 10, y: 20 }
 
 ## Methods chaining
 
-Most ot the instance methods are [_chainable_](https://en.wikipedia.org/wiki/Method_chaining):
+Most of the instance methods are [_chainable_](https://en.wikipedia.org/wiki/Method_chaining):
 
 ```ts
 const vector = new Vector2(10, 20);
@@ -269,12 +269,12 @@ vector
   .add(new Vector2(2, 3))
   .subtract(new Vector2(4, 5))
   .scale(10)
-  .normalize(10)
+  .normalize()
   .clone();
 ```
 
 ## Mutability
 
-Most of the methods are _mutable_ so it changes the instance.
+Most of the methods are _mutable_, so they change the instance.
 
-You can use `clone()` to work in immutable manner.
+You can use `clone()` to work in an immutable manner.

@@ -5,7 +5,7 @@ export const meta = {
 
 # `useRouteParams`
 
-React hook to exec _pathname pattern_ and read params from current location.
+React hook to execute a _pathname pattern_ and read params from the current location.
 
 ### Usage
 
@@ -21,10 +21,10 @@ function App() {
 
 ### Requirements
 
-You need to wrap your root component to special `RouterContext` to make router specific hooks working:
+You need to wrap your root component in a special `RouterContext` to make router-specific hooks work:
 
 ```tsx
-import { createRoot } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { RouterContext } from '@krutoo/utils/react';
 import { BrowserRouter } from '@krutoo/utils/router';
 import { App } from '#components/app';

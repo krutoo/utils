@@ -5,9 +5,9 @@ export const meta = {
 
 # `useLatestRef`
 
-Hook for using ref that automatically updates value on each render.
+Hook for using a ref that automatically updates its value on each render.
 
-This hook is enhanced (fixed) implementation of "[Latest Ref Pattern](https://www.epicreact.dev/the-latest-ref-pattern-in-react)"
+This hook is an enhanced (fixed) implementation of "[Latest Ref Pattern](https://www.epicreact.dev/the-latest-ref-pattern-in-react)"
 
 ### Usage
 
@@ -23,7 +23,7 @@ function App({ someValue }) {
 
 ### Use cases
 
-It is useful for example when you need to declare effect that uses some callback from props but you don't want to rerun effect on callback change.
+For example, it is useful when you need to declare an effect that uses a callback from props but you don't want to rerun the effect when the callback changes.
 
 Here is an example of how to create component with ability to listen when component is on screen:
 
@@ -43,7 +43,7 @@ function MyWidget({ onSeen }: Props) {
   const onSeenRef = useLatestRef(onSeen);
 
   // effect will run once only after first render
-  // but even onSeen is changed - actual version will be used
+  // but even if onSeen changes - the actual version will be used
   useEffect(() => {
     const element = elementRef.current;
 

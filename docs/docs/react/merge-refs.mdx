@@ -6,36 +6,36 @@ export const meta = {
 
 # `mergeRefs`
 
-Create ref that updates all accepted refs from list.
+Creates a ref that updates all accepted refs from the list.
 
-Useful when you need to set instance to multiple refs (no matter ref-function or ref-object).
+Useful when you need to set the instance on multiple refs (whether a ref function or a ref object).
 
 In functional components you can use wrapper hook [useMergeRefs](/utils/react/use-merge-refs).
 
 ```tsx
-import { Ref, useEffect } from 'react';
+import { Ref, useEffect, useMemo, useRef } from 'react';
 import { mergeRefs } from '@krutoo/utils/react';
 
 interface Props {
-  // ref-prop to give end user of component access to root element
-  // here may be function or object
+  // ref prop to give the end user of the component access to the root element
+  // here it may be a function or an object
   rootRef?: Ref<HTMLDivElement>;
 }
 
 function Counter({ rootRef }: Props) {
-  // inner ref to access root element
+  // inner ref to access the root element
   const innerRef = useRef<HTMLDivElement>(null);
 
-  // create merged ref to automatically update all refs through
+  // create a merged ref to automatically update all refs
   const mergedRef = useMemo(() => mergeRefs([rootRef, innerRef]), [rootRef, innerRef]);
 
   useEffect(() => {
     const element = innerRef.current;
 
-    // ...do something with element
+    // ...do something with the element
   }, []);
 
-  // use merged ref
+  // use the merged ref
   return <div ref={mergedRef}>0</div>;
 }
 ```

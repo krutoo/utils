@@ -12,11 +12,11 @@ export const meta = {
   <UseDragAndDropDemo />
 </div>
 
-Hook for adding ability to drag and drop some element.
+Hook for adding the ability to drag and drop an element.
 
 # Usage
 
-Here is an example of simple draggable element
+Here is an example of a simple draggable element.
 
 ```tsx
 import { type CSSProperties, useRef, useState } from 'react';
@@ -54,7 +54,7 @@ function App() {
 ```
 
 This example uses state for style but you can set position to style directly
-to element in event callbacks using ref or `event.target`.
+on the element in event callbacks using a ref or `event.target`.
 
 ```ts
 useDragAndDrop(ref, {
@@ -75,7 +75,7 @@ useDragAndDrop(ref, {
 
 ### Controlling drag start
 
-By default hook start dragging immediately on `pointerdown` event.
+By default, the hook starts dragging immediately on the `pointerdown` event.
 
 To disable or change this behavior you can call `preventDefault` on grab event.
 
@@ -88,7 +88,7 @@ const needStartDrag = event => {
 
 useDragAndDrop(ref, {
   onGrab(event) {
-    if (needStartDrag(event)) {
+    if (!needStartDrag(event)) {
       return event.preventDefault();
     }
 
@@ -109,7 +109,7 @@ const needStartDrag = event => {
 
 ### Plugins
 
-Hook provides ability to define plugins to extend basic drag-and-drop behavior.
+The hook provides the ability to define plugins to extend basic drag-and-drop behavior.
 
 ```ts
 useDragAndDrop(ref, {
@@ -118,17 +118,17 @@ useDragAndDrop(ref, {
 });
 ```
 
-Plugin can add hooks for some events:
+A plugin can add hooks for some events:
 
-- `init` - here you can add some listeners
-- `grab` - calls hook right after dispatching `grab` event
-- `move`- calls hook right after dispatching `move` event
-- `drop`- calls hook right after dispatching `drop` event
-- `destroy` - here you can remove some listeners
+- `init` - here you can add event listeners
+- `grab` - calls the hook right after dispatching the `grab` event
+- `move` - calls the hook right after dispatching the `move` event
+- `drop` - calls the hook right after dispatching the `drop` event
+- `destroy` - here you can remove event listeners
 
-By default hook uses some builtin plugins.
+By default, the hook uses some builtin plugins.
 
-You can disable this plugins by passing array:
+You can disable these plugins by passing an array:
 
 ```ts
 useDragAndDrop(ref, {
@@ -144,15 +144,15 @@ useDragAndDrop(ref, {
 
 #### Builtin plugin `cleanSelection`
 
-Plugin that cleans selection during drag.
+A plugin that cleans the selection during a drag.
 
 #### Builtin plugin `preventClick`
 
-Plugin that prevents click if target element was moved by drag-and-drop.
+A plugin that prevents a click if the target element was moved by drag-and-drop.
 
 #### Builtin plugin `touchScroll`
 
-Plugin that prevents page scroll and "pull-to-refresh" for draggable element.
+A plugin that prevents page scroll and "pull-to-refresh" for the draggable element.
 
 #### Using builtins selectively
 
@@ -161,11 +161,11 @@ import { DragAndDropBuiltinPlugins, useDragAndDrop } from '@krutoo/utils/react';
 
 useDragAndDrop(ref, {
   // Using only `touchScroll` plugin from builtins
-  plugins: [DragAndDropBuiltinPlugins.touchScroll],
+  plugins: [DragAndDropBuiltinPlugins.touchScroll()],
 });
 ```
 
 ### Optimization
 
-By default observer uses same event object between callbacks, just change property values.
-You can disable this behavior by passing option `reuseEvent: false`.
+By default, the observer reuses the same event object between callbacks, only changing property values.
+You can disable this behavior by passing the option `reuseEvent: false`.

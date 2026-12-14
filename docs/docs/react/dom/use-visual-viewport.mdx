@@ -11,7 +11,7 @@ export const meta = {
   <UseVisualViewportDemo />
 </div>
 
-Hook for state of [VisualViewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport).
+Hook for the state of [VisualViewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport).
 
 ```tsx
 import { useVisualViewport } from '@krutoo/utils/react';
@@ -23,20 +23,20 @@ function App() {
 }
 ```
 
-With addition to all numeric values from `window.visualViewport` you can use `ready` property.
-This property contains boolean indicates hook is successfully started observing `window.visualViewport`.
+In addition to all numeric values from `window.visualViewport`, you can use the `ready` property.
+This property contains a boolean indicating whether the hook has successfully started observing `window.visualViewport`.
 It makes hook SSR ready.
 
 If `visualViewport` is not supported in browser, `ready` will be `false`.
 
 ### Stateless mode
 
-If you want to observe `visualViewport` without re-render your component when it changes,
+If you want to observe `visualViewport` without re-rendering your component when it changes,
 you can provide `mode` option with `stateless` value.
 
-This will result in the return value not being up to date so you can ignore it.
+This will result in the return value not being up to date, so you can ignore it.
 
-To listen changes you also can set callback to `onChange` option.
+To listen to changes, you can also set a callback for the `onChange` option.
 
 ```tsx
 import { useRef } from 'react';
@@ -63,16 +63,16 @@ function App() {
 To define `VisualViewport` instance, hook uses `VisualViewportContext` under the hood.
 This context takes global instance from `window.visualViewport` by default.
 
-But using global instance trough context gives you ability to _replace implementation whenever you want_.
+But using the global instance through context gives you the ability to _replace the implementation whenever you want_.
 
 It means that you can:
 
 - provide polyfill implementation for environments that don't support `visualViewport`;
 - provide implementation for SSR;
 - provide different implementations for different subtrees of your UI;
-- replace instance by mock in your unit tests.
+- replace the instance with a mock in your unit tests.
 
-For example next we will use [VisualViewportMock](/utils/testing/visual-viewport-mock):
+For example, next we will use [VisualViewportMock](/utils/testing/visual-viewport-mock):
 
 ```tsx
 import { VisualViewportContext, useVisualViewport } from '@krutoo/utils/react';
@@ -110,5 +110,5 @@ test('MyWidget should render message about width', () => {
 });
 ```
 
-This example shows that you don't need to use environment that implements `VisualViewport` during testing.
+This example shows that you don't need to use an environment that implements `VisualViewport` during testing.
 So you can use [jsdom](https://github.com/jsdom/jsdom) for example.

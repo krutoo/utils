@@ -5,7 +5,7 @@ export const meta = {
 
 # `useStableCallback`
 
-Hook that returns "stable" wrapper of given callback.
+Hook that returns a "stable" wrapper of the given callback.
 
 ### Usage
 
@@ -13,7 +13,7 @@ Hook that returns "stable" wrapper of given callback.
 import { useStableCallback } from '@krutoo/utils/react';
 
 function App({ onClick }) {
-  // works like useCallback but you don't need dependencies array
+  // works like useCallback but you don't need a dependencies array
   const handleClick = useStableCallback(() => {
     // here we can use any dependencies (props, context, etc.)
     onClick?.();
@@ -29,11 +29,11 @@ function App({ onClick }) {
 
 ### Explanation
 
-"Stable" means that you can change callback on each render and returned function will call actual version but not be changed itself.
+"Stable" means that you can change the callback on each render, and the returned function will call the actual version without changing itself.
 
-Useful when you need to use callback in effects but you don't need to rerun effect each time callback changes.
+Useful when you need to use a callback in effects but you don't need to rerun the effect each time the callback changes.
 
-For example if you wan't to subscribe global event and call callback from props, you may write something like this:
+For example, if you want to subscribe to a global event and call a callback from props, you may write something like this:
 
 ```tsx
 import { useEffect } from 'react';
@@ -61,13 +61,13 @@ function MyComponent({ onClose }: Props) {
 }
 ```
 
-According to React' Rules of hooks we must add `onClose` to dependencies array useEffect.
+According to React's Rules of Hooks, we must add `onClose` to the `useEffect` dependency array.
 
-But it provides rerunning effect each time `onClose` changes.
+But this causes the effect to rerun each time `onClose` changes.
 
-So each time `onClose` changed, `window.addEventListener` will be called.
+So each time `onClose` changes, `window.addEventListener` will be called.
 
-That means that next way of using our component:
+That means that the following way of using our component:
 
 ```tsx
 // inline declaring of callback
@@ -78,9 +78,9 @@ That means that next way of using our component:
 />
 ```
 
-will cause resubscribing `keydown` event on each render.
+will cause resubscribing to the `keydown` event on each render.
 
-With `useStableCallback` you can done it like this:
+With `useStableCallback` you can do it like this:
 
 ```tsx
 import { useEffect } from 'react';
@@ -111,4 +111,4 @@ function MyComponent({ onClose }: Props) {
 }
 ```
 
-Calling `handleEscape` will call actual version of `onClose` but effect will not rerun on each render.
+Calling `handleEscape` will call the actual version of `onClose`, but the effect will not rerun on each render.

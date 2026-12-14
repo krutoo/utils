@@ -5,7 +5,7 @@ export const meta = {
 
 # `useStorageItem`
 
-Hook for using storage (localStorage, sessionStorage, etc) item.
+Hook for using a storage (localStorage, sessionStorage, etc.) item.
 
 Any [Web Storage API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API) compatible storage is supported.
 
@@ -39,7 +39,7 @@ It means that initial value will be `null`.
 
 ### Using processor
 
-For example if you want to get/set and automatically parse/stringify JSON you can use processor:
+For example, if you want to get/set and automatically parse/stringify JSON, you can use a processor:
 
 ```tsx
 import { getJsonProcessor, useStorageItem } from '@krutoo/utils/react';
@@ -52,8 +52,8 @@ function App({ count }: { count: number }) {
   const [data, setData] = useStorageItem<MyData>('my-data', {
     storage: localStorage,
 
-    // `getJsonProcessor` first argument is placeholder for cases when
-    // value in storage is null or JSON.parse is failed
+    // `getJsonProcessor` first argument is a placeholder for cases when
+    // value in storage is null or JSON.parse failed
     processor: getJsonProcessor({ value: '...' }),
   });
 
@@ -61,4 +61,4 @@ function App({ count }: { count: number }) {
 }
 ```
 
-You can write your own processor and use it to instantiate some class for example.
+For example, you can write your own processor and use it to instantiate some class.

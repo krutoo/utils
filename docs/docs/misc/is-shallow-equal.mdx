@@ -1,0 +1,20 @@
+export const meta = {
+  category: 'Misc',
+  title: 'isShallowEqual',
+};
+
+# `isShallowEqual`
+
+Checks that both arguments are shallow equal.
+
+"Shallow equality" means that two objects with the same keys and values are equal.
+
+```ts
+import { isShallowEqual } from '@krutoo/utils';
+
+const prev = { id: 123 };
+const next = { id: 123 };
+
+console.log(isShallowEqual(prev, next)); // true
+console.log(isShallowEqual([prev], [next])); // true
+```

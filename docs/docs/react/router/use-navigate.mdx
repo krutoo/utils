@@ -5,7 +5,7 @@ export const meta = {
 
 # `useNavigate`
 
-React hook for navigate between routes of application.
+React hook for navigating between application routes.
 
 ### Usage
 
@@ -37,10 +37,10 @@ function App() {
 
 ### Requirements
 
-You need to wrap your root component to special `RouterContext` to make router specific hooks working:
+You need to wrap your root component in a special `RouterContext` to make router-specific hooks work:
 
 ```tsx
-import { createRoot } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { RouterContext } from '@krutoo/utils/react';
 import { BrowserRouter } from '@krutoo/utils/router';
 import { App } from '#components/app';

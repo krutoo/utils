@@ -5,7 +5,7 @@ export const meta = {
 
 # `ResizeObserverMock`
 
-Mock-implementation of `ResizeObserver` with ability of simulating resize programmatically.
+Mock-implementation of `ResizeObserver` with the ability to simulate resizes programmatically.
 
 ### Basic usage
 
@@ -18,12 +18,12 @@ const observer = new ResizeObserverMock(callback);
 // using like normal ResizeObserver
 observer.observe(element);
 observer.unobserve(element);
-observer.disconnect(element);
+observer.disconnect();
 
 // somewhere in your tests
 observer.simulateResize([
-  // all entry properties except `target` is optional
-  // properties that is not provided will be filled by mocks
+  // all entry properties except `target` are optional
+  // properties that are not provided will be filled by mocks
   {
     target: document.querySelector('#my-widget'),
   },
@@ -32,7 +32,7 @@ observer.simulateResize([
 
 ### Typical unit-test
 
-Here is an example of unit test with `ResizeObserverMock`. For implementation `useResize` is used:
+Here is an example of a unit test with `ResizeObserverMock`. It uses the `useResize` implementation:
 
 ```tsx
 import { ResizeObserverContext, useResize } from '@krutoo/utils/react';
@@ -88,5 +88,5 @@ describe('MyComponent', () => {
 });
 ```
 
-As you can see, mock includes chainable `addCallback` method.
-You can use it to provide one observer for multiple components during test.
+As you can see, the mock includes a chainable `addCallback` method.
+You can use it to provide one observer for multiple components during a test.

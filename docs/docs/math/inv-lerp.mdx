@@ -1,0 +1,22 @@
+import { LerpDemo } from '#components/lerp-demo/lerp-demo';
+
+export const meta = {
+  title: 'invLerp',
+  category: 'Math',
+};
+
+# `invLerp`
+
+Returns an interpolation factor for a given range and target value. Counterpart of [lerp](/utils/math/lerp).
+
+When `x === y`, the range is empty: the factor is non-unique for `value === x`
+and has no solution otherwise, so `0` is returned as a neutral fallback.
+
+```ts
+import { invLerp } from '@krutoo/utils';
+
+invLerp(0, 10, 5); // 0.5
+invLerp(0, 10, 2); // 0.2
+invLerp(2, 12, 7); // 0.5
+invLerp(2, 12, 12); // 1
+```

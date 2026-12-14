@@ -7,13 +7,13 @@ export const meta = {
 
 Package provides simple implementation of "store".
 
-Store - is a subscribable state container. It means you can:
+A store is a subscribable state container. It means you can:
 
 - get value from store;
 - set value to store;
 - subscribe to value change.
 
-It useful for experiments and tests and also in cases when you need to something simple to work with.
+It is useful for experiments and tests, and also in cases when you need something simple to work with.
 
 ## Usage
 
@@ -30,7 +30,7 @@ counter.set(12);
 
 // add listener:
 const unsubscribe = counter.subscribe(() => {
-  console.log(`Actual count is ${count.get()}`);
+  console.log(`Actual count is ${counter.get()}`);
 });
 
 // remove listener:

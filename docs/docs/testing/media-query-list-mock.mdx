@@ -5,7 +5,7 @@ export const meta = {
 
 # `MediaQueryListMock`
 
-Mock-implementation of MediaQueryList with ability to control state programmatically.
+Mock-implementation of MediaQueryList with the ability to control its state programmatically.
 
 Can be used in any runtime that implements `EventTarget` (browsers, Node.js, Deno, Bun...).
 
@@ -25,6 +25,6 @@ mql.addEventListener('change', event => {
 });
 
 // ...somewhere in your tests
-// it will dispatch event and call each registered listener
+// it will dispatch the event and call each registered listener
 mql.simulateChange({ matches: true });
 ```

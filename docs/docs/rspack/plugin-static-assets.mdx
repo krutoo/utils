@@ -5,22 +5,22 @@ export const meta = {
 
 # `pluginStaticAssets`
 
-Rspack plugin that adds support of importing files as static assets.
+Rspack plugin that adds support for importing files as static assets.
 It just adds rules with `type: 'asset/resource'`.
 
-By default popular file extensions (image, audio, video) will be handled by this rule:
+By default, popular file extensions (images, audio, video) will be handled by this rule:
 
 ```
 apng, avif, gif, jpg, jpeg, png, webp, mp3, ogg, wav, mp4, 3gp, webm.
 ```
 
-You can also import any file as url by import attribute:
+You can also import any file as a URL by import attribute:
 
 ```ts
 import fileUrl from './my-file.txt' with { type: 'url' };
 ```
 
-By default static assets will be emitted to "static" folder in root of bundle folder.
+By default, static assets will be emitted to the "static" folder in the root of the bundle folder.
 
 ### Basic usage
 

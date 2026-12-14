@@ -6,12 +6,12 @@ export const meta = {
 # `getPositionedParentOffset`
 
 Returns position of top left corner of the parent positioned element relative to viewport origin.
-Useful when you need to visually move element to position relative to viewport.
+Useful when you need to visually move an element to a position relative to the viewport.
 
 - It works for elements with any ancestors in any subtrees of your DOM
 - It works for `absolute` and `fixed` positioning
 
-For example when you need to move element to mouse you can do this:
+For example, when you need to move an element to the mouse, you can do this:
 
 ```ts
 import { getPositionedParentOffset } from '@krutoo/utils';
