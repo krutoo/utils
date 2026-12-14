@@ -1,15 +1,15 @@
 export type TimerPoolEntry =
   | {
       type: 'timeout';
-      id: ReturnType<typeof setTimeout>;
+      timerId: ReturnType<typeof setTimeout>;
     }
   | {
       type: 'interval';
-      id: ReturnType<typeof setInterval>;
+      timerId: ReturnType<typeof setInterval>;
     }
   | {
       type: 'raf';
-      id: ReturnType<typeof requestAnimationFrame>;
+      timerId: ReturnType<typeof requestAnimationFrame>;
     };
 
 export interface TimersAPI {
@@ -34,71 +34,98 @@ export interface TimerPoolOptions {
  */
 export class TimerPool {
   protected api: TimersAPI;
-  protected timers: Set<TimerPoolEntry>;
+  protected timers: Map<string, TimerPoolEntry>;
 
   constructor(options?: TimerPoolOptions) {
     this.api = options?.timersAPI ?? globalThis;
-    this.timers = new Set();
+    this.timers = new Map();
   }
 
   setTimeout(callback: VoidFunction, ms?: number): ReturnType<typeof setTimeout> {
     const entry: TimerPoolEntry = {
       type: 'timeout',
-      id: this.api.setTimeout(() => {
-        this.timers.delete(entry);
+      timerId: this.api.setTimeout(() => {
+        this.timers.delete(entryId);
         callback();
       }, ms),
     };
 
-    this.timers.add(entry);
+    const entryId = this.register(entry);
 
-    return entry.id;
+    return entry.timerId;
+  }
+
+  clearTimeout(timerId: ReturnType<typeof setTimeout>): void {
+    this.timers.delete(this.getEntryId('timeout', timerId));
+    this.api.clearTimeout(timerId);
   }
 
   setInterval(callback: VoidFunction, ms?: number): ReturnType<typeof setInterval> {
     const entry: TimerPoolEntry = {
       type: 'interval',
-      id: this.api.setInterval(() => {
+      timerId: this.api.setInterval(() => {
         callback();
       }, ms),
     };
 
-    this.timers.add(entry);
+    this.register(entry);
 
-    return entry.id;
+    return entry.timerId;
+  }
+
+  clearInterval(timerId: ReturnType<typeof setInterval>): void {
+    this.timers.delete(this.getEntryId('interval', timerId));
+    this.api.clearInterval(timerId);
   }
 
   requestAnimationFrame(callback: FrameRequestCallback): ReturnType<typeof requestAnimationFrame> {
     const entry: TimerPoolEntry = {
       type: 'raf',
-      id: this.api.requestAnimationFrame(ts => {
-        this.timers.delete(entry);
+      timerId: this.api.requestAnimationFrame(ts => {
+        this.timers.delete(entryId);
         callback(ts);
       }),
     };
 
-    this.timers.add(entry);
+    const entryId = this.register(entry);
 
-    return entry.id;
+    return entry.timerId;
+  }
+
+  cancelAnimationFrame(timerId: ReturnType<typeof requestAnimationFrame>): void {
+    this.timers.delete(this.getEntryId('raf', timerId));
+    this.api.cancelAnimationFrame(timerId);
   }
 
   clearAll(): void {
-    for (const item of this.timers) {
+    for (const item of this.timers.values()) {
       switch (item.type) {
         case 'timeout': {
-          this.api.clearTimeout(item.id);
+          this.api.clearTimeout(item.timerId);
           continue;
         }
         case 'interval': {
-          this.api.clearInterval(item.id);
+          this.api.clearInterval(item.timerId);
           continue;
         }
         case 'raf': {
-          this.api.cancelAnimationFrame(item.id);
+          this.api.cancelAnimationFrame(item.timerId);
           continue;
         }
       }
     }
     this.timers.clear();
+  }
+
+  protected register(entry: TimerPoolEntry): string {
+    const entryId = this.getEntryId(entry.type, entry.timerId);
+
+    this.timers.set(entryId, entry);
+
+    return entryId;
+  }
+
+  protected getEntryId(type: TimerPoolEntry['type'], timerId: unknown): string {
+    return `${type}:${timerId}`;
   }
 }
