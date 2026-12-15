@@ -11,7 +11,8 @@ export function Helmet({ children }: HelmetProps) {
         <meta charSet='UTF-8' />
         <meta name='viewport' content='width=device-width, initial-scale=1.0' />
         <title>Documentation | @krutoo/utils</title>
-        <meta name='description' content='Simple library for creating documentation websites' />
+        <meta name='description' content='Set of useful utils for JavaScript/TypeScript projects' />
+        <link rel='icon' href='./public/favicon.svg' type='image/svg+xml' />
       </head>
       <body>{children}</body>
     </html>
