@@ -42,6 +42,7 @@ jobs:
           NODE_ENV: production
           PUBLIC_PATH: /utils/
           TEMPLATES_DIR: temp/templates
+          CRITICAL_SCRIPT_PATH: temp/critical/index.js
         run: |
           npm run check
           npm run build
