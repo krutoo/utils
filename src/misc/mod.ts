@@ -8,6 +8,7 @@ export * from './once.ts';
 export * from './pairs.ts';
 export * from './pipe.ts';
 export * from './plural.ts';
+export * from './range.ts';
 export * from './throttle.ts';
 export * from './timer-pool.ts';
 export * from './wait.ts';

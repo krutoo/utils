@@ -13,7 +13,8 @@
     "math",
     "dom",
     "react",
-    "rspack"
+    "rspack",
+    "ssr"
   ],
   "license": "MIT",
   "repository": {

@@ -1,6 +1,6 @@
 # Utils
 
-Collection of useful utils for JavaScript/TypeScript projects. Some utilities are created for training and educational purposes.
+Collection of reusable utilities for JavaScript and TypeScript projects.
 
 ## Installation
 
