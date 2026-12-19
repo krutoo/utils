@@ -5,8 +5,8 @@ test('useDragAndDrop', async ({ page }) => {
 
   const draggable = page.getByTestId('draggable');
 
-  const start = { x: 16, y: 16 };
-  const grab = { x: 20, y: 20 };
+  const start = { x: 32, y: 32 };
+  const grab = { x: 36, y: 36 };
   const shift = { x: 80, y: 120 };
 
   expect(await draggable.count()).toBe(1);

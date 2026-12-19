@@ -1,5 +1,5 @@
 import { ReactNode, useContext } from 'react';
-import { RoutingContext, useMenuItems } from '@krutoo/showcase/runtime-showcase';
+import { RoutingContext, useMenuItems } from '@krutoo/showcase';
 import { Callout } from '#components/callout/callout.tsx';
 import { Link } from '#components/link/link.tsx';
 import { withPublicPath } from '../../utils.ts';
