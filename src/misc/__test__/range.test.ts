@@ -56,3 +56,23 @@ describe('range', () => {
     expect(iterator.next()).toEqual({ value: undefined, done: true });
   });
 });
+
+describe('range.around', () => {
+  test('should work with defaults', () => {
+    expect([...range.around(0)]).toEqual([-1, 0, 1]);
+    expect([...range.around(1)]).toEqual([0, 1, 2]);
+    expect([...range.around(2)]).toEqual([1, 2, 3]);
+    expect([...range.around(10)]).toEqual([9, 10, 11]);
+    expect([...range.around(54)]).toEqual([53, 54, 55]);
+  });
+
+  test('should handle options', () => {
+    expect([...range.around(0, { min: -10, radius: 3 })]).toEqual([-3, -2, -1, 0, 1, 2, 3]);
+    expect([...range.around(3, { radius: 3 })]).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect([...range.around(97, { radius: 2, max: 98 })]).toEqual([95, 96, 97, 98]);
+    expect([...range.around(99, { radius: 2, max: 100 })]).toEqual([97, 98, 99, 100]);
+    expect([...range.around(1, { radius: 2 })]).toEqual([-1, 0, 1, 2, 3]);
+    expect([...range.around(5, { radius: 0 })]).toEqual([5]);
+    expect([...range.around(5, { radius: 0, min: 10 })]).toEqual([]);
+  });
+});
