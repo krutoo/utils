@@ -1,6 +1,29 @@
-export function range(end: number): IterableIterator<number>;
+/** Options for `around` function. */
+export interface AroundOptions {
+  /** Range size. For radius = 2 and target = 3 result will be [1, 2, 3, 4, 5]. */
+  radius?: number;
 
-export function range(start: number, end: number, step?: number): IterableIterator<number>;
+  /** Bottom limit of range. */
+  min?: number;
+
+  /** Top limit of range. */
+  max?: number;
+}
+
+export interface RangeFn {
+  (end: number): IterableIterator<number>;
+
+  (start: number, end: number, step?: number): IterableIterator<number>;
+
+  /**
+   * Iterates over numbers around target number, including target number.
+   * Useful for making pagination buttons in UI.
+   * @param target Target value.
+   * @param options Options of borders and range of result set of numbers.
+   * @yields Number.
+   */
+  around(target: number, options?: AroundOptions): IterableIterator<number>;
+}
 
 /**
  * Iterates over progression from `start` up to, but not including, `end`.
@@ -11,7 +34,11 @@ export function range(start: number, end: number, step?: number): IterableIterat
  * @param step Step.
  * @yields Number.
  */
-export function* range(start: number, end?: number, step?: number): IterableIterator<number> {
+export const range: RangeFn = function* (
+  start: number,
+  end?: number,
+  step?: number,
+): IterableIterator<number> {
   let from = start;
   let to = end;
 
@@ -39,4 +66,14 @@ export function* range(start: number, end?: number, step?: number): IterableIter
   for (let i = 0; i < length; i++) {
     yield from + i * inc;
   }
-}
+};
+
+range.around = function* around(target, options) {
+  const radius = options?.radius ?? 1;
+  const min = options?.min ?? -Infinity;
+  const max = options?.max ?? Infinity;
+
+  for (let i = Math.max(min, target - radius); i <= Math.min(max, target + radius); i++) {
+    yield i;
+  }
+};
