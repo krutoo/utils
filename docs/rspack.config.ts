@@ -27,9 +27,35 @@ const storiesConfig: PluginStoriesEntryOptions = {
 };
 
 export default [
+  {
+    name: 'critical',
+    target: 'web',
+    mode: isProd ? 'production' : 'development',
+    entry: {
+      index: './src/critical.ts',
+    },
+    output: {
+      path: path.resolve(import.meta.dirname, path.dirname(process.env.CRITICAL_SCRIPT_PATH!)),
+      filename: `${path.basename(process.env.CRITICAL_SCRIPT_PATH!)}`,
+      publicPath: process.env.PUBLIC_PATH ?? '/',
+      module: true,
+    },
+    optimization: {
+      minimize: true,
+      splitChunks: false,
+      runtimeChunk: false,
+    },
+    plugins: [
+      //
+      utils.pluginTypeScript(),
+    ],
+    devServer: false,
+  },
+
   // server
   {
     name: 'server',
+    dependencies: ['critical'],
     target: 'node',
     mode: isProd ? 'production' : 'development',
     entry: {
@@ -75,7 +101,6 @@ export default [
         extract: false,
       }),
       utils.pluginRawImport(),
-      utils.pluginPublicFiles(),
       utils.pluginImportMetaEnv(['PUBLIC_PATH', 'TEMPLATES_DIR']),
       utils.pluginExec({
         script: 'node temp/server/index.js',

@@ -1,4 +1,4 @@
-import { ColorSchemesContextValue } from '@krutoo/showcase/runtime-showcase';
+import { ColorSchemesContextValue } from '@krutoo/showcase';
 import { Point2d } from '@krutoo/utils';
 
 export interface DemoContext {

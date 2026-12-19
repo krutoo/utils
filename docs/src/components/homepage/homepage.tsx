@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState } from 'react';
-import { ColorSchemesContext } from '@krutoo/showcase/runtime-showcase';
+import { ColorSchemesContext } from '@krutoo/showcase';
 import { wait } from '@krutoo/utils';
 import { useResize } from '@krutoo/utils/react';
 import classNames from 'classnames';

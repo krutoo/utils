@@ -1,7 +1,6 @@
-/* eslint-disable no-console */
-import { ReactNode, isValidElement, useMemo, useRef, useState } from 'react';
+import { ReactNode, useRef, useState } from 'react';
+import { CodeBlock as ShikiCodeBlock } from '@krutoo/showcase/integrations-shiki';
 import { useIsomorphicLayoutEffect } from '@krutoo/utils/react';
-import { getProcessedLang, useHighlighter } from './utils.ts';
 import styles from './code-block.m.css';
 
 export interface CodeBlockProps {
@@ -9,75 +8,45 @@ export interface CodeBlockProps {
   children?: ReactNode;
 }
 
-interface CodeProps {
-  children?: ReactNode;
-  className?: string;
-}
-
 export function CodeBlock({ title, children }: CodeBlockProps) {
-  const highlighter = useHighlighter();
-  const [content, setContent] = useState('');
   const [background, setBackground] = useState<string | undefined>(undefined);
   const blockRef = useRef<HTMLDivElement>(null);
 
   useIsomorphicLayoutEffect(() => {
-    const code = blockRef.current?.children[0];
+    const block = blockRef.current;
 
-    if (!code) {
+    if (!block) {
       return;
     }
 
-    setBackground(getComputedStyle(code).backgroundColor);
-  }, [content]);
+    const sync = () => {
+      const pre = block.children[0];
 
-  const sourceCode = useMemo(() => {
-    if (!(
-      isValidElement<CodeProps>(children) &&
-      children.type === 'code' &&
-      typeof children.props.children === 'string'
-    )) {
-      return null;
-    }
+      if (pre) {
+        setBackground(getComputedStyle(pre).backgroundColor);
+      }
+    };
 
-    const lang = /^language-(.+)$/g.exec(children.props.className ?? '')?.[1] ?? 'plaintext';
+    const observer = new MutationObserver(sync);
 
-    return {
-      code: children.props.children,
-      lang: getProcessedLang(lang),
+    observer.observe(block, {
+      childList: true,
+      subtree: true,
+    });
+
+    sync();
+
+    return () => {
+      observer.disconnect();
     };
   }, [children]);
-
-  useIsomorphicLayoutEffect(() => {
-    if (!highlighter || !sourceCode) {
-      return;
-    }
-
-    try {
-      const html = highlighter.codeToHtml(sourceCode.code, {
-        lang: sourceCode.lang,
-        theme: 'poimandres',
-      });
-
-      setContent(html);
-    } catch (error) {
-      console.error(error);
-    }
-  }, [highlighter, sourceCode]);
 
   return (
     <div className={styles.root} style={{ background }}>
       {title && <div className={styles.header}>{title}</div>}
-      {content ? (
-        <div
-          ref={blockRef}
-          className={styles.codeblock}
-          dangerouslySetInnerHTML={{ __html: content }}
-        />
-      ) : (
-        <div className={styles.codeblock}>
-          <pre>{children}</pre>
-        </div>
-      )}
+      <ShikiCodeBlock rootRef={blockRef} className={styles.block}>
+        {children}
+      </ShikiCodeBlock>
     </div>
   );
 }

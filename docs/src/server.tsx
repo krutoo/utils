@@ -9,6 +9,8 @@ import foundStories from '#found-stories';
 import { withPublicPath } from './utils.ts';
 import './reset.css';
 
+const criticalScript = await fs.readFile(process.env.CRITICAL_SCRIPT_PATH!, 'utf8');
+
 const { validStories } = filterValidStories(foundStories);
 
 for (const item of validStories) {
@@ -34,7 +36,7 @@ async function emitTemplate(
   });
 
   const markup = `<!doctype html>${renderToString(
-    <Helmet>
+    <Helmet headScripts={[criticalScript]}>
       <div id='root'>
         <App router={router} />
       </div>

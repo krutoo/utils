@@ -2,7 +2,8 @@
   position: relative;
   overflow: hidden;
   background-image:
-    linear-gradient(#bbb 1px, transparent 1px), linear-gradient(90deg, #bbb 1px, transparent 1px);
+    linear-gradient(var(--showcase-ui-border-primary, #ccc) 1px, transparent 1px),
+    linear-gradient(90deg, var(--showcase-ui-border-primary, #ccc) 1px, transparent 1px);
   background-size: 40px 40px;
   user-select: none;
   color: #333;
@@ -11,7 +12,7 @@
 .dot {
   width: 12px;
   height: 12px;
-  background: #000;
+  background: var(--showcase-ui-text-primary);
   border-radius: 50%;
   transform: translate(-50%, -50%);
   position: absolute;
@@ -24,7 +25,8 @@
   left: 16px;
   white-space: nowrap;
   padding: 3px 5px;
-  background: #fff;
+  color: var(--showcase-ui-text-primary);
+  background: var(--showcase-ui-bg-primary);
   line-height: 1;
   border-radius: 4px;
 }

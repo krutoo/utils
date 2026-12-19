@@ -20,19 +20,6 @@ body {
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
 }
 
-html:not([data-color-scheme='dark']) {
-  --showcase-ui-main-color: #3c3c43;
-  --showcase-ui-menuitem-color: #3c3c43;
-}
-
-html[data-color-scheme='dark'] {
-  --showcase-ui-main-color: #fff;
-}
-
-html[data-color-scheme='dark'] [data-marker='callout'][data-intent='info'] {
-  --callout-bg-color: #2d3544;
-}
-
 a {
   color: #3498db;
 }
@@ -45,9 +32,7 @@ ul > li {
   list-style-type: square;
 }
 
-code:not(pre > code):not(h1 > code):not(h2 > code):not(h3 > code):not(h4 > code):not(h5 > code):not(
-    h6 > code
-  ) {
+code:not(pre > code):not(h1 code):not(h2 code):not(h3 code):not(h4 code):not(h5 code):not(h6 code) {
   background: var(--code-bg-color, #f5f5f5);
   box-shadow: inset 0 0 0 1px var(--code-outline-color, #ddd);
   border-radius: 4px;
@@ -83,8 +68,12 @@ input {
   border-radius: 6px;
 }
 
-:root[data-color-scheme='dark'] {
-  background: var(--showcase-ui-background);
+[data-color-scheme='dark'] {
+  background: var(--showcase-ui-bg-primary);
   --code-bg-color: #2e3440;
   --code-outline-color: #4b525c;
+}
+
+[data-color-scheme='dark'] [data-marker='callout'][data-intent='info'] {
+  --callout-bg-color: #2d3544;
 }
