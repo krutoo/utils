@@ -1,0 +1,49 @@
+export const meta = {
+  category: 'Misc',
+  title: 'range',
+};
+
+# `range`
+
+Returns iterable iterator that iterates over progression from `start` up to, but not including, `end`.
+
+- A `step` of -1 is used if a negative `start` is specified without an `end` or step.
+- If `end` is not specified, it's set to start with start then set to 0.
+
+```ts
+import { range } from '@krutoo/utils';
+
+// returns iterable iterator
+for (const number of range(5)) {
+  console.log(number); // 0, 1, 2, 3, 4
+}
+
+// if you need array:
+const numbers = [...range(5)];
+
+// start can be defined:
+const small = range(3, 6); // 3, 4, 5
+
+// step also can be controlled:
+const evens = range(0, 10, 2); // 0, 2, 4, 6, 8
+
+// floats supported:
+const halfs = range(0, 2.5, 0.5); // 0, 0.5, 1, 1.5, 2
+```
+
+### `range.around`
+
+Returns iterable iterator that iterates over numbers around target number, including target number. Useful for making pagination buttons in UI.
+
+```ts
+import { range } from '@krutoo/utils';
+
+for (const number of range.around(5, { radius: 2 })) {
+  console.log(number); // 3, 4, 5, 6, 7
+}
+
+// limits can be provided, for example min:
+for (const number of range.around(1, { radius: 3, min: 1 })) {
+  console.log(number); // 1, 2, 3, 4
+}
+```
