@@ -61,6 +61,49 @@ class WindowApiMock {
   }
 }
 
+class CrossOriginApiMock {
+  protected currentHref: string;
+  protected hrefAssignmentCount = 0;
+
+  readonly location: { href: string };
+
+  constructor(href: string) {
+    this.currentHref = href;
+
+    // eslint-disable-next-line @typescript-eslint/no-this-alias
+    const self = this;
+
+    this.location = {
+      get href() {
+        return self.currentHref;
+      },
+      set href(value: string) {
+        self.currentHref = value;
+        self.hrefAssignmentCount++;
+      },
+    };
+  }
+
+  get api(): BrowserRouterWindowAPI {
+    return this as unknown as BrowserRouterWindowAPI;
+  }
+
+  get hrefAssignments(): number {
+    return this.hrefAssignmentCount;
+  }
+
+  readonly history = {
+    pushState: () => {},
+    go: () => {},
+  };
+
+  scrollTo(): void {}
+
+  addEventListener(): void {}
+
+  removeEventListener(): void {}
+}
+
 /** API mock with a location object mutated by pushState, like a real window.location. */
 class LiveLocationApiMock {
   protected readonly currentLocation: URL;
@@ -197,6 +240,30 @@ describe('BrowserRouter', () => {
     expect(router.getLocation().pathname).toBe('/utils/main');
     expect(router.getLocation()).not.toBe(win.location);
     expect(spy.mock.callCount()).toBe(1);
+
+    disconnect();
+  });
+
+  test('should not update router location on cross-origin navigation', () => {
+    const win = new CrossOriginApiMock('http://localhost/docs');
+    const router = new BrowserRouter();
+    const spy = mock.fn();
+
+    router.subscribe(spy);
+
+    const disconnect = router.connect({ api: win.api });
+    spy.mock.resetCalls();
+
+    router.navigate('https://example.com/other');
+
+    expect(win.location.href).toBe('https://example.com/other');
+    expect(win.hrefAssignments).toBe(1);
+    expect(router.getLocation()).toEqual({
+      pathname: '/docs',
+      search: '',
+      hash: '',
+    });
+    expect(spy.mock.callCount()).toBe(0);
 
     disconnect();
   });

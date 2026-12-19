@@ -65,8 +65,8 @@ export class BrowserRouter implements Router {
     if (nextUrl.origin !== currentUrl.origin) {
       api.location.href = nextUrl.href;
 
-      // however, it is still important to update inner state (for custom apis)
-      this.setLocation(nextUrl);
+      // IMPORTANT: do not call setLocation here: current page may still render until real navigation happens.
+      // custom api can observe this navigation via location href getter/setter.
 
       return;
     }
