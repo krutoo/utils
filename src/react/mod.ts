@@ -15,34 +15,6 @@ export * from './use-storage-item.ts';
 export * from './use-transition-status.ts';
 export * from './use-shallow-memo.ts';
 
-// web api
-export * from './dom/intersection-observer-context.ts';
-export * from './dom/match-media-context.ts';
-export * from './dom/resize-observer-context.ts';
-export * from './dom/visual-viewport-context.ts';
-export * from './dom/portal.tsx';
-export * from './dom/use-exact-click.ts';
-export * from './dom/use-intersection.ts';
-export * from './dom/use-match-media.ts';
-export * from './dom/use-outside-click.ts';
-export * from './dom/use-resize.ts';
-export * from './dom/use-visual-viewport.ts';
-
-// drag-and-drop
-export type {
-  UseDragAndDropOptions,
-  UseDragAndDropReturn,
-  DragAndDropEvent,
-  DragAndDropEventHandler,
-  DragAndDropPlugin,
-  DragAndDropPluginAPI,
-  DragAndDropPluginHook,
-  DragAndDropPluginHookContext,
-  DragAndDropState,
-} from './drag-and-drop/types.ts';
-export { useDragAndDrop } from './drag-and-drop/use-drag-and-drop.ts';
-export { DragAndDropBuiltinPlugins } from './drag-and-drop/builtin-plugins.ts';
-
 // query
 export { useQuery } from './query/use-query.ts';
 export { useMutation } from './query/use-mutation.ts';

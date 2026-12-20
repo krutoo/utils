@@ -1,5 +1,5 @@
 import { CSSProperties, useRef, useState } from 'react';
-import { useResize } from '@krutoo/utils/react';
+import { useResize } from '@krutoo/utils/react-dom';
 
 export const meta = {
   title: 'Primary example',

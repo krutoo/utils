@@ -3,8 +3,6 @@ import * as utils from '@krutoo/utils/rspack';
 import type { Configuration } from '@rspack/core';
 import { pluginStoriesEntry } from './.rspack/utils.ts';
 
-const PKG_IMPL = process.env.PKG_IMPL ?? 'src';
-
 export default {
   entry: {
     sandbox: './src/sandbox.tsx',
@@ -17,10 +15,7 @@ export default {
   },
   resolve: {
     alias: {
-      ...(PKG_IMPL === 'src' && {
-        // for avoiding errors about multiple react versions on the page
-        react$: path.resolve('./node_modules/react'),
-      }),
+      '@krutoo/utils/react$': path.join(import.meta.dirname, './overrides/utils-react.ts'),
     },
   },
   module: {
@@ -39,9 +34,7 @@ export default {
       storiesRootDir: './stories/',
       rawImport: mod => ({ importPath: `!${mod.importPath}?raw` }),
     }),
-    utils.pluginTypeScript({
-      tsConfig: PKG_IMPL === 'installed' ? false : undefined,
-    }),
+    utils.pluginTypeScript(),
     utils.pluginCSS(),
     utils.pluginRawImport(),
     utils.pluginHTML({

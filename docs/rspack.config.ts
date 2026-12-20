@@ -26,6 +26,12 @@ const storiesConfig: PluginStoriesEntryOptions = {
   rawImport: mod => ({ importPath: `!${mod.importPath}?raw` }),
 };
 
+const resolve = {
+  alias: {
+    '@krutoo/utils/react$': path.join(import.meta.dirname, './overrides/utils-react.ts'),
+  },
+};
+
 export default [
   {
     name: 'critical',
@@ -40,6 +46,7 @@ export default [
       publicPath: process.env.PUBLIC_PATH ?? '/',
       module: true,
     },
+    resolve,
     optimization: {
       minimize: true,
       splitChunks: false,
@@ -68,18 +75,11 @@ export default [
       module: true,
     },
     devtool: isProd ? false : undefined,
-    externals: utils.nodeExternals(),
+    // externals: utils.nodeExternals(),
     externalsPresets: {
       node: true,
     },
-    resolve: {
-      alias: {
-        ...(pkgImpl === 'src' && {
-          // for avoiding errors about multiple react versions on the page
-          react$: path.resolve('./node_modules/react'),
-        }),
-      },
-    },
+    resolve,
     module: {
       rules: [
         {
@@ -106,9 +106,6 @@ export default [
         script: 'node temp/server/index.js',
       }),
     ],
-    experiments: {
-      css: false,
-    },
     devServer: {
       host: '0.0.0.0',
       static: false,
@@ -138,14 +135,7 @@ export default [
       publicPath: process.env.PUBLIC_PATH || undefined,
     },
     devtool: isProd ? false : undefined,
-    resolve: {
-      alias: {
-        ...(pkgImpl === 'src' && {
-          // for avoiding errors about multiple react versions on the page
-          react$: path.resolve('./node_modules/react'),
-        }),
-      },
-    },
+    resolve,
     module: {
       rules: [
         {
@@ -187,8 +177,5 @@ export default [
         }),
       ),
     ],
-    experiments: {
-      css: false,
-    },
   },
 ] satisfies Configuration[];

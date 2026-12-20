@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode, useRef, useState } from 'react';
-import { useDragAndDrop } from '@krutoo/utils/react';
+import { useDragAndDrop } from '@krutoo/utils/react-dom';
 import styles from './swipes.m.css';
 
 export const meta = {

@@ -1,5 +1,5 @@
 import { type CSSProperties, useRef, useState } from 'react';
-import { useIntersection } from '@krutoo/utils/react';
+import { useIntersection } from '@krutoo/utils/react-dom';
 
 export const meta = {
   category: 'React hooks/useIntersection',

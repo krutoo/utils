@@ -1,10 +1,11 @@
 import { type DependencyList, type RefObject, useContext, useMemo } from 'react';
-import { zeroDeps } from '../constants.ts';
-import { useIsomorphicLayoutEffect } from '../use-isomorphic-layout-effect.ts';
-import { useLatestRef } from '../use-latest-ref.ts';
-import { ResizeObserverContext } from './resize-observer-context.ts';
+import { zeroDeps } from '../react/constants.ts';
+import { useIsomorphicLayoutEffect } from '../react/use-isomorphic-layout-effect.ts';
+import { useLatestRef } from '../react/use-latest-ref.ts';
+import { useShallowMemo } from '../react/use-shallow-memo.ts';
+import { IntersectionObserverContext } from './intersection-observer-context.ts';
 
-export interface UseResizeOptions extends ResizeObserverOptions {
+export interface UseIntersectionOptions extends IntersectionObserverInit {
   /** When `true`, observation is disabled. */
   disabled?: boolean;
 
@@ -13,36 +14,50 @@ export interface UseResizeOptions extends ResizeObserverOptions {
 }
 
 /**
- * React hook for observe element resizing.
- * @param ref Element ref.
- * @param callback Resize observer callback.
- * @param options Resize observer options.
+ * Rect hook of using IntersectionObserver on element.
+ * @param ref Ref with element.
+ * @param callback Observer callback.
+ * @param options Observe options.
  */
-export function useResize<T extends Element>(
+export function useIntersection<T extends Element>(
   ref: RefObject<T> | RefObject<T | null> | RefObject<T | undefined>,
-  callback: (entry: ResizeObserverEntry) => void,
-  { extraDeps = zeroDeps, disabled, box: boxProp }: UseResizeOptions = {},
+  callback: (entry: IntersectionObserverEntry) => void,
+  {
+    extraDeps = zeroDeps,
+    disabled,
+    root,
+    rootMargin,
+    threshold: thresholdProp,
+  }: UseIntersectionOptions = {},
 ): void {
-  const { getObserver } = useContext(ResizeObserverContext);
+  const { getObserver } = useContext(IntersectionObserverContext);
+
   const callbackRef = useLatestRef(callback);
 
-  // IMPORTANT: only used option fields should be in deps of `readyOptions`, not `options` itself.
+  // IMPORTANT: only used option fields should be in deps of `readyOptions`, not the whole options object.
   // An inline options object would be recreated on every render.
-  const hasOptions: boolean = boxProp !== undefined;
+  const hasOptions: boolean = (root ?? rootMargin ?? thresholdProp) !== undefined;
 
-  // IMPORTANT: don't use shallow equality because only used properties should be checked.
+  // IMPORTANT: use shallow equality check only for `threshold` because it is single non primitive option
+  const threshold = useShallowMemo(thresholdProp);
+
+  // IMPORTANT: don't use shallow equality because only used (known) properties should be checked.
   // Shallow equality check will be slow/wrong if `options` object has a lot of extra properties.
-  const readyOptions = useMemo(() => {
+  const readyOptions = useMemo<IntersectionObserverInit | undefined>(() => {
     if (!hasOptions) {
       // IMPORTANT: undefined should be returned when user pass undefined
       // for consistency and transparency of hook usage.
       return undefined;
     }
 
-    return {
-      box: boxProp,
+    const result: IntersectionObserverInit = {
+      root,
+      rootMargin,
+      threshold,
     };
-  }, [hasOptions, boxProp]);
+
+    return result;
+  }, [hasOptions, root, rootMargin, threshold]);
 
   useIsomorphicLayoutEffect(() => {
     if (disabled) {
@@ -73,9 +88,9 @@ export function useResize<T extends Element>(
           break;
         }
       }
-    });
+    }, readyOptions);
 
-    observer.observe(element, readyOptions);
+    observer.observe(element);
 
     return () => {
       active = false;
@@ -84,8 +99,8 @@ export function useResize<T extends Element>(
   }, [
     ref,
     disabled,
-    getObserver,
     readyOptions,
+    getObserver,
 
     // stable:
     callbackRef,

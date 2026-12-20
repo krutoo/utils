@@ -1,5 +1,5 @@
 import { CSSProperties } from 'react';
-import { useVisualViewport } from '@krutoo/utils/react';
+import { useVisualViewport } from '@krutoo/utils/react-dom';
 
 export const meta = {
   category: 'React hooks/useVisualViewport',

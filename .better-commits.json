@@ -25,6 +25,10 @@
         "label": "react"
       },
       {
+        "value": "react-dom",
+        "label": "react-dom"
+      },
+      {
         "value": "router",
         "label": "router"
       },

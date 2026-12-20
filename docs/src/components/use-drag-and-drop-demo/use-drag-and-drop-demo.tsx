@@ -1,5 +1,5 @@
 import { CSSProperties, useRef, useState } from 'react';
-import { useDragAndDrop } from '@krutoo/utils/react';
+import { useDragAndDrop } from '@krutoo/utils/react-dom';
 import { DemoBanner } from '#components/demo-banner/demo-banner.tsx';
 import styles from './use-drag-and-drop-demo.m.css';
 
