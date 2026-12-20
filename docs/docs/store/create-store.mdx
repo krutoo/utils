@@ -48,7 +48,7 @@ import { createStore } from '@krutoo/utils/store';
 const counter = createStore(0);
 
 function App() {
-  const count = useSyncExternalStore(store.subscribe, store.get);
+  const count = useSyncExternalStore(counter.subscribe, counter.get);
 
   return (
     <>

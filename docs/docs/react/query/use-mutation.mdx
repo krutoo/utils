@@ -72,7 +72,7 @@ import { App } from '#components/app';
 const manager = new MemoryQueryManager();
 
 createRoot(document.querySelector('#root')!).render(
-  <QueryMangerContext manager={manager}>
+  <QueryMangerContext value={manager}>
     <App />
   </QueryMangerContext>,
 );
