@@ -1,6 +1,6 @@
 import { CSSProperties, useRef, useState } from 'react';
 import { findClosest, isScrollable } from '@krutoo/utils';
-import { DragAndDropEvent, useDragAndDrop } from '@krutoo/utils/react';
+import { DragAndDropEvent, useDragAndDrop } from '@krutoo/utils/react-dom';
 import styles from './scrollable.m.css';
 
 export const meta = {

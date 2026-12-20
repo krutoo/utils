@@ -1,5 +1,5 @@
 import { CSSProperties, useRef, useState } from 'react';
-import { useDragAndDrop } from '@krutoo/utils/react';
+import { useDragAndDrop } from '@krutoo/utils/react-dom';
 import styles from './primary.m.css';
 
 export const meta = {

@@ -112,6 +112,7 @@
     "./math": "./dist/math/mod.js",
     "./misc": "./dist/misc/mod.js",
     "./react": "./dist/react/mod.js",
+    "./react-dom": "./dist/react-dom/mod.js",
     "./router": "./dist/router/mod.js",
     "./rspack": "./dist/rspack/mod.js",
     "./store": "./dist/store/mod.js",

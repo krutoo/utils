@@ -1,5 +1,6 @@
 import { CSSProperties, useRef, useState } from 'react';
-import { useTransitionStatus, useVisualViewport } from '@krutoo/utils/react';
+import { useTransitionStatus } from '@krutoo/utils/react';
+import { useVisualViewport } from '@krutoo/utils/react-dom';
 import classNames from 'classnames';
 import { DemoBanner } from '#components/demo-banner/demo-banner.tsx';
 import { useKeydown } from '../../hooks/use-keydown.ts';

@@ -1,7 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { ColorSchemesContext } from '@krutoo/showcase';
 import { wait } from '@krutoo/utils';
-import { useResize } from '@krutoo/utils/react';
+import { useResize } from '@krutoo/utils/react-dom';
 import classNames from 'classnames';
 import { Check, Copy, Dice5 } from 'lucide-react';
 import { Link } from '#components/link/link.tsx';
