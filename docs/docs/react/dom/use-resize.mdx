@@ -9,7 +9,7 @@ Hook that provides the ability to listen for element resizing.
 
 ```tsx
 import { useRef } from 'react';
-import { useResize } from '@krutoo/utils/react';
+import { useResize } from '@krutoo/utils/react-dom';
 
 function App() {
   const ref = useRef<HTMLDivElement>(null);
@@ -40,7 +40,7 @@ For example, next we will use [ResizeObserverMock](/utils/testing/resize-observe
 
 ```tsx
 import { useRef, useState } from 'react';
-import { ResizeObserverContext, useResize } from '@krutoo/utils/react';
+import { ResizeObserverContext, useResize } from '@krutoo/utils/react-dom';
 import { ResizeObserverMock } from '@krutoo/utils/testing';
 import { act, expect, render, test } from '#testing';
 

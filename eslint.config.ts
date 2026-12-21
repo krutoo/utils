@@ -23,7 +23,10 @@ const config: Config[] = [
     },
   },
   {
-    files: ['tests-e2e/**/*.{js,mjs,cjs,ts,jsx,tsx}'],
+    files: [
+      'tests-e2e/**/*.{js,mjs,cjs,ts,jsx,tsx}',
+      'tests-react-native/**/*.{js,mjs,cjs,ts,jsx,tsx}',
+    ],
     rules: {
       'jsdoc/require-jsdoc': 'off',
     },

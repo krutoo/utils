@@ -1,0 +1,15 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "allowJs": false,
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["jest"],
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "erasableSyntaxOnly": true,
+    "isolatedDeclarations": true
+  }
+}

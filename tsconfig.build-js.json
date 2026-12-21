@@ -16,6 +16,7 @@
     "node_modules",
     "tests-pkg",
     "tests-e2e",
+    "tests-react-native",
     "docs",
     "dist",
     "**/*.test.ts",

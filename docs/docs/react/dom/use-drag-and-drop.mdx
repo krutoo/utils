@@ -20,7 +20,7 @@ Here is an example of a simple draggable element.
 
 ```tsx
 import { type CSSProperties, useRef, useState } from 'react';
-import { useDragAndDrop } from '@krutoo/utils/react';
+import { useDragAndDrop } from '@krutoo/utils/react-dom';
 
 function App() {
   const ref = useRef<HTMLDivElement>(null);
@@ -157,7 +157,7 @@ A plugin that prevents page scroll and "pull-to-refresh" for the draggable eleme
 #### Using builtins selectively
 
 ```ts
-import { DragAndDropBuiltinPlugins, useDragAndDrop } from '@krutoo/utils/react';
+import { DragAndDropBuiltinPlugins, useDragAndDrop } from '@krutoo/utils/react-dom';
 
 useDragAndDrop(ref, {
   // Using only `touchScroll` plugin from builtins

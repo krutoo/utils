@@ -15,7 +15,7 @@ A new `div` will be created when `Portal` is mounted and removed from the DOM wh
 
 ```tsx
 import { useState } from 'react';
-import { Portal } from '@krutoo/utils/react';
+import { Portal } from '@krutoo/utils/react-dom';
 
 function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -41,7 +41,7 @@ You can specify the element to render into by defining the `container` prop; it 
 
 ```tsx
 import { useState } from 'react';
-import { Portal } from '@krutoo/utils/react';
+import { Portal } from '@krutoo/utils/react-dom';
 
 function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -70,7 +70,7 @@ You can also specify a custom `connect` implementation as a function that receiv
 
 ```tsx
 import { useState } from 'react';
-import { Portal } from '@krutoo/utils/react';
+import { Portal } from '@krutoo/utils/react-dom';
 
 function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -99,7 +99,7 @@ If you want to clean up a custom container, just pass `true` to the `cleanup` pr
 
 ```tsx
 import { useState } from 'react';
-import { Portal } from '@krutoo/utils/react';
+import { Portal } from '@krutoo/utils/react-dom';
 
 function App() {
   const [modalOpen, setModalOpen] = useState(false);

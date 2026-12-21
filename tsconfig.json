@@ -1,4 +1,12 @@
 {
   "extends": "@krutoo/presets/tsconfig.check.json",
-  "exclude": ["node_modules", "public/typings", "tests-pkg", "tests-e2e", "docs", "dist"]
+  "exclude": [
+    "node_modules",
+    "public/typings",
+    "tests-pkg",
+    "tests-e2e",
+    "tests-react-native",
+    "docs",
+    "dist"
+  ]
 }
