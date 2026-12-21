@@ -14,7 +14,7 @@ export const meta = {
 Hook for the state of [VisualViewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport).
 
 ```tsx
-import { useVisualViewport } from '@krutoo/utils/react';
+import { useVisualViewport } from '@krutoo/utils/react-dom';
 
 function App() {
   const viewport = useVisualViewport();
@@ -40,7 +40,7 @@ To listen to changes, you can also set a callback for the `onChange` option.
 
 ```tsx
 import { useRef } from 'react';
-import { useVisualViewport } from '@krutoo/utils/react';
+import { useVisualViewport } from '@krutoo/utils/react-dom';
 
 function App() {
   const ref = useRef<HTMLDivElement>(null);
@@ -75,7 +75,7 @@ It means that you can:
 For example, next we will use [VisualViewportMock](/utils/testing/visual-viewport-mock):
 
 ```tsx
-import { VisualViewportContext, useVisualViewport } from '@krutoo/utils/react';
+import { VisualViewportContext, useVisualViewport } from '@krutoo/utils/react-dom';
 import { VisualViewportMock } from '@krutoo/utils/testing';
 import { expect, render, test } from '#testing';
 

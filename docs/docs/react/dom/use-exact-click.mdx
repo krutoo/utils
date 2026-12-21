@@ -10,7 +10,7 @@ Hook for listening to a click that starts and ends on the same element.
 For example, it is useful if you create a component with a backdrop (like modal windows) and want to close it when the backdrop itself is clicked, not child elements.
 
 ```tsx
-import { useExactClick } from '@krutoo/utils/react';
+import { useExactClick } from '@krutoo/utils/react-dom';
 
 function Modal({ onClose }) {
   const exactClickProps = useExactClick(() => {

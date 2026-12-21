@@ -8,7 +8,7 @@ export const meta = {
 Hook for the state of media query matching.
 
 ```tsx
-import { useMatchMedia } from '@krutoo/utils/react';
+import { useMatchMedia } from '@krutoo/utils/react-dom';
 
 function App() {
   const desktop = useMatchMedia('(min-width: 1024px)');
@@ -30,7 +30,7 @@ The callback provided to `onChange` will also be called after initialization.
 
 ```tsx
 import { useState } from 'react';
-import { useMatchMedia } from '@krutoo/utils/react';
+import { useMatchMedia } from '@krutoo/utils/react-dom';
 
 function App() {
   const [isDesktop, setIsDesktop] = useState(false);
@@ -63,7 +63,7 @@ It means that you can:
 For example, next we will use [MediaQueryListMock](/utils/testing/media-query-list-mock):
 
 ```tsx
-import { MatchMediaContext, useMatchMedia } from '@krutoo/utils/react';
+import { MatchMediaContext, useMatchMedia } from '@krutoo/utils/react-dom';
 import { MediaQueryListMock } from '@krutoo/utils/testing';
 import { act, expect, render, test } from '#testing';
 

@@ -8,7 +8,7 @@ export const meta = {
 Hook for detecting element intersections with the viewport or other elements using [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API).
 
 ```tsx
-import { useIntersection } from '@krutoo/utils/react';
+import { useIntersection } from '@krutoo/utils/react-dom';
 
 function App() {
   const ref = useRef<HTMLDivElement>(null);
@@ -85,7 +85,7 @@ For example, next we will use [IntersectionObserverMock](/utils/testing/intersec
 
 ```tsx
 import { useRef } from 'react';
-import { IntersectionObserverContext, useIntersection } from '@krutoo/utils/react';
+import { IntersectionObserverContext, useIntersection } from '@krutoo/utils/react-dom';
 import { IntersectionObserverMock } from '@krutoo/utils/testing';
 import { act, expect, render, test } from '#testing';
 
