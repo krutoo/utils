@@ -29,7 +29,7 @@ export function pluginCSS({
   ruleInsert,
 }: PluginCssOptions = {}): RspackPluginFunction {
   return compiler => {
-    compiler.hooks.afterEnvironment.tap('krutoo:pluginCSS', () => {
+    compiler.hooks.afterEnvironment.tap('pluginCSS', () => {
       const rule: RuleSetRule = {
         test: /\.css$/i,
         use: [

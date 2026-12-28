@@ -43,7 +43,7 @@ export function pluginStaticAssets({
   ruleInsert,
 }: PluginStaticAssetsOptions = {}): RspackPluginFunction {
   return compiler => {
-    compiler.hooks.afterEnvironment.tap('krutoo:pluginStaticAssets', () => {
+    compiler.hooks.afterEnvironment.tap('pluginStaticAssets', () => {
       if (byExt !== false) {
         // IMPORTANT: by default we process known types of images, audio and video
         const defaultExtensions = [
