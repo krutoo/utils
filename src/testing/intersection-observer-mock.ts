@@ -8,16 +8,12 @@ export type PartialIntersectionObserverEntry = Pick<IntersectionObserverEntry, '
  * Useful for unit testing.
  */
 export class IntersectionObserverMock implements IntersectionObserver {
-  /** @inheritdoc */
   readonly root: Element | Document | null;
 
-  /** @inheritdoc */
   readonly rootMargin: string;
 
-  /** @inheritdoc */
   readonly scrollMargin: string;
 
-  /** @inheritdoc */
   readonly thresholds: ReadonlyArray<number>;
 
   /** Callbacks. */
@@ -36,22 +32,18 @@ export class IntersectionObserverMock implements IntersectionObserver {
     this.elements = new Set();
   }
 
-  /** @inheritdoc */
   observe(target: Element): void {
     this.elements.add(target);
   }
 
-  /** @inheritdoc */
   unobserve(target: Element): void {
     this.elements.delete(target);
   }
 
-  /** @inheritdoc */
   disconnect(): void {
     this.elements.clear();
   }
 
-  /** @inheritdoc */
   takeRecords(): IntersectionObserverEntry[] {
     return [];
   }

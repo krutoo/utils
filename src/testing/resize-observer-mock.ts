@@ -19,17 +19,14 @@ export class ResizeObserverMock implements ResizeObserver {
     this.elements = new Set();
   }
 
-  /** @inheritdoc */
   observe(target: Element): void {
     this.elements.add(target);
   }
 
-  /** @inheritdoc */
   unobserve(target: Element): void {
     this.elements.delete(target);
   }
 
-  /** @inheritdoc */
   disconnect(): void {
     this.elements.clear();
   }

@@ -26,25 +26,18 @@ const valueKeys: Array<keyof VisualViewportValues> = [
  * Can be used in any runtime that implements `EventTarget` (browsers, Node.js, Deno, Bun...).
  */
 export class VisualViewportMock extends EventTarget implements VisualViewport {
-  /** @inheritdoc */
   readonly height: number;
 
-  /** @inheritdoc */
   readonly offsetLeft: number;
 
-  /** @inheritdoc */
   readonly offsetTop: number;
 
-  /** @inheritdoc */
   readonly pageLeft: number;
 
-  /** @inheritdoc */
   readonly pageTop: number;
 
-  /** @inheritdoc */
   readonly scale: number;
 
-  /** @inheritdoc */
   readonly width: number;
 
   protected _onresize: EventListenerHolder<(this: VisualViewport, event: Event) => any>;
@@ -66,51 +59,42 @@ export class VisualViewportMock extends EventTarget implements VisualViewport {
     this._onscrollend = new EventListenerHolder(this);
   }
 
-  /** @inheritdoc */
   get onresize(): ((this: VisualViewport, event: Event) => any) | null {
     return this._onresize.get();
   }
 
-  /** @inheritdoc */
   set onresize(value: ((this: VisualViewport, event: Event) => any) | null) {
     this._onresize.set('resize', value);
   }
 
-  /** @inheritdoc */
   get onscroll(): ((this: VisualViewport, event: Event) => any) | null {
     return this._onscroll.get();
   }
 
-  /** @inheritdoc */
   set onscroll(value: ((this: VisualViewport, event: Event) => any) | null) {
     this._onscroll.set('scroll', value);
   }
 
-  /** @inheritdoc */
   get onscrollend(): ((this: VisualViewport, event: Event) => any) | null {
     return this._onscrollend.get();
   }
 
-  /** @inheritdoc */
   set onscrollend(value: ((this: VisualViewport, event: Event) => any) | null) {
     this._onscrollend.set('scrollend', value);
   }
 
-  /** @inheritdoc */
   override addEventListener<K extends keyof VisualViewportEventMap>(
     type: K,
     listener: (this: VisualViewport, event: VisualViewportEventMap[K]) => any,
     options?: boolean | AddEventListenerOptions,
   ): void;
 
-  /** @inheritdoc */
   override addEventListener(
     type: string,
     listener: EventListenerOrEventListenerObject,
     options?: boolean | AddEventListenerOptions,
   ): void;
 
-  /** @inheritdoc */
   override addEventListener(
     type: string,
     listener: EventListenerOrEventListenerObject,
@@ -119,21 +103,18 @@ export class VisualViewportMock extends EventTarget implements VisualViewport {
     super.addEventListener(type, listener, options);
   }
 
-  /** @inheritdoc */
   override removeEventListener<K extends keyof VisualViewportEventMap>(
     type: K,
     listener: (this: VisualViewport, event: VisualViewportEventMap[K]) => any,
     options?: boolean | EventListenerOptions,
   ): void;
 
-  /** @inheritdoc */
   override removeEventListener(
     type: string,
     listener: EventListenerOrEventListenerObject,
     options?: boolean | EventListenerOptions,
   ): void;
 
-  /** @inheritdoc */
   override removeEventListener(
     type: string,
     listener: EventListenerOrEventListenerObject,

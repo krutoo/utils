@@ -1,6 +1,11 @@
 import type { DragAndDropPluginHook, DragAndDropPluginManager, DragAndDropState } from './types.ts';
 
-/** @inheritdoc */
+/**
+ * Returns new plugin manager.
+ * @param getState Function to get actual state of observer.
+ * @returns Manager.
+ * @internal
+ */
 export function createPluginManager(getState: () => DragAndDropState): DragAndDropPluginManager {
   const hooks = {
     init: new Set<DragAndDropPluginHook>(),
