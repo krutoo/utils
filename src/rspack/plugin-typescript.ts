@@ -65,7 +65,7 @@ export function pluginTypeScript({
       compiler.options.resolve.tsConfig = tsConfig;
     }
 
-    compiler.hooks.afterEnvironment.tap('krutoo:pluginTypeScript', () => {
+    compiler.hooks.afterEnvironment.tap('pluginTypeScript', () => {
       if (ruleEnabled) {
         // rule for handling TypeScript source files
         // @todo переделать множественный spread на функцию которая получает дефолт и возвращает SwcLoaderOptions

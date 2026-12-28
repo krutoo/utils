@@ -34,7 +34,7 @@ export function pluginRawImport({
   ruleInsert,
 }: PluginRawImportOptions = {}): RspackPluginFunction {
   return compiler => {
-    compiler.hooks.afterEnvironment.tap('krutoo:pluginRawImport', () => {
+    compiler.hooks.afterEnvironment.tap('pluginRawImport', () => {
       if (byQuery) {
         const customs = isObject(byQuery) ? byQuery : undefined;
 

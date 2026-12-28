@@ -46,7 +46,7 @@ export function pluginReactSVG({
   ruleInsert,
 }: PluginReactSVG = {}): RspackPluginFunction {
   return compiler => {
-    compiler.hooks.afterEnvironment.tap('krutoo:pluginReactSVG', () => {
+    compiler.hooks.afterEnvironment.tap('pluginReactSVG', () => {
       const rule: RuleSetRule = {
         test: /\.svg$/i,
         issuer: /\.(js|jsx|ts|tsx|mts|cts)$/i,

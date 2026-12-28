@@ -13,6 +13,7 @@ const args = parseArgs({
   allowPositionals: true,
   allowNegative: true,
   options: {
+    only: { type: 'boolean', default: false },
     coverage: { type: 'boolean', default: false },
     concurrency: { type: 'boolean', default: true },
   },
@@ -21,6 +22,7 @@ const args = parseArgs({
 const testGlobs = args.positionals.length ? args.positionals : ['src/**/*.test.{js,jsx,ts,tsx}'];
 
 run({
+  only: args.values.only,
   globPatterns: testGlobs,
   concurrency: args.values.concurrency,
   coverage: args.values.coverage,
