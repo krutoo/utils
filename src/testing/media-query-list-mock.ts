@@ -21,31 +21,26 @@ export class MediaQueryListMock extends EventTarget implements MediaQueryList {
     Object.defineProperty(this, '_onchange', { enumerable: false });
   }
 
-  /** @inheritdoc */
   get onchange(): ((this: MediaQueryList, event: MediaQueryListEvent) => any) | null {
     return this._onchange.get();
   }
 
-  /** @inheritdoc */
   set onchange(value: ((this: MediaQueryList, event: MediaQueryListEvent) => any) | null) {
     this._onchange.set('change', value);
   }
 
-  /** @inheritdoc */
   override addEventListener<K extends keyof MediaQueryListEventMap>(
     type: K,
     listener: (this: MediaQueryList, event: MediaQueryListEventMap[K]) => any,
     options?: boolean | AddEventListenerOptions,
   ): void;
 
-  /** @inheritdoc */
   override addEventListener(
     type: string,
     listener: EventListenerOrEventListenerObject,
     options?: boolean | AddEventListenerOptions,
   ): void;
 
-  /** @inheritdoc */
   override addEventListener(
     type: string,
     listener: EventListenerOrEventListenerObject,
@@ -54,21 +49,18 @@ export class MediaQueryListMock extends EventTarget implements MediaQueryList {
     super.addEventListener(type, listener, options);
   }
 
-  /** @inheritdoc */
   override removeEventListener<K extends keyof MediaQueryListEventMap>(
     type: K,
     listener: (this: MediaQueryList, event: MediaQueryListEventMap[K]) => any,
     options?: boolean | EventListenerOptions,
   ): void;
 
-  /** @inheritdoc */
   override removeEventListener(
     type: string,
     listener: EventListenerOrEventListenerObject,
     options?: boolean | EventListenerOptions,
   ): void;
 
-  /** @inheritdoc */
   override removeEventListener(
     type: string,
     listener: EventListenerOrEventListenerObject,
@@ -124,10 +116,8 @@ export class MediaQueryListMock extends EventTarget implements MediaQueryList {
  * Can be used in every runtime that implements `Event` (browsers, nodejs, deno, bun...).
  */
 export class MediaQueryListEventMock extends Event implements MediaQueryListEvent {
-  /** @inheritdoc */
   readonly matches: boolean;
 
-  /** @inheritdoc */
   readonly media: string;
 
   constructor(name: string, init?: MediaQueryListEventInit) {

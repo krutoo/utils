@@ -28,12 +28,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     };
   }
 
-  /** @inheritdoc */
   override componentDidCatch(error: unknown, errorInfo: ErrorInfo): void {
     this.props.onError?.(error, errorInfo);
   }
 
-  /** @inheritdoc */
   override render(): ReactNode {
     const { children, fallback } = this.props;
 
