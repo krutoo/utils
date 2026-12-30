@@ -4,6 +4,9 @@ import { cloneLocation, getStubLocation, isEqualLocations, normalizeLocation } f
 export interface BrowserRouterConfig {
   /** Useful when you use BrowserRouter on server. */
   defaultLocation?: RouterLocation;
+
+  /** Root pathname of your application. */
+  basename?: string;
 }
 
 export interface BrowserRouterWindowAPI extends Pick<
@@ -20,6 +23,8 @@ export interface BrowserRouterConnectOptions {
  * Can be used in Node.js (or other server environment: Deno, Bun etc.) while `.connect()` is not called.
  */
 export class BrowserRouter implements Router {
+  protected basename: string;
+
   protected location: RouterLocation;
 
   protected listeners: Set<VoidFunction>;
@@ -30,6 +35,9 @@ export class BrowserRouter implements Router {
   };
 
   constructor(options?: BrowserRouterConfig) {
+    const basename = options?.basename?.replace(/^\/+|\/+$/g, '') ?? '';
+
+    this.basename = basename ? `/${basename}/` : '/';
     this.location = options?.defaultLocation
       ? cloneLocation(options.defaultLocation)
       : getStubLocation();
@@ -48,6 +56,16 @@ export class BrowserRouter implements Router {
     }
   }
 
+  protected isWithinBasename(url: URL): boolean {
+    if (!this.connection) {
+      return false;
+    }
+
+    const base = new URL(this.basename, this.connection.api.location.href).href;
+
+    return url.href.startsWith(base) && (this.basename === '/' || url.href !== base);
+  }
+
   getLocation(): RouterLocation {
     return this.location;
   }
@@ -58,11 +76,11 @@ export class BrowserRouter implements Router {
     }
 
     const { api } = this.connection;
-    const currentUrl = new URL(api.location.href);
+    const prevUrl = new URL(api.location.href);
     const nextUrl = new URL(url, api.location.href);
 
-    // if origin is changed - immediately change location
-    if (nextUrl.origin !== currentUrl.origin) {
+    // if url is outside basename or origin changed - full page navigation
+    if (!this.isWithinBasename(nextUrl)) {
       api.location.href = nextUrl.href;
 
       // IMPORTANT: do not call setLocation here: current page may still render until real navigation happens.
@@ -71,18 +89,18 @@ export class BrowserRouter implements Router {
       return;
     }
 
-    const current = normalizeLocation(currentUrl);
-    const next = normalizeLocation(nextUrl);
-
     // IMPORTANT: URL comparison must be done over URLs and not over normalized locations
     // because URL keeps trailing slash
-    if (!isEqualLocations(currentUrl, nextUrl)) {
+    if (!isEqualLocations(prevUrl, nextUrl)) {
+      const prev = normalizeLocation(prevUrl);
+      const next = normalizeLocation(nextUrl);
+
       api.history.pushState(null, '', `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
       this.setLocation(nextUrl);
 
       // reset scroll only when route actually changed, not when trailing slash changed,
       // so normalized locations used here instead URLs
-      if (!isEqualLocations(current, next, 'ignoreHash')) {
+      if (!isEqualLocations(prev, next, 'ignoreHash')) {
         api.scrollTo(0, 0);
       }
     }

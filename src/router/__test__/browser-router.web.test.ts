@@ -61,9 +61,12 @@ class WindowApiMock {
   }
 }
 
-class CrossOriginApiMock {
+/** API mock that tracks full navigation (location.href assignment) and pushState. */
+class NavigationApiMock {
   protected currentHref: string;
   protected hrefAssignmentCount = 0;
+  protected pushStateCallCount = 0;
+  protected scrollToCallCount = 0;
 
   readonly location: { href: string };
 
@@ -88,20 +91,44 @@ class CrossOriginApiMock {
     return this as unknown as BrowserRouterWindowAPI;
   }
 
+  get href(): string {
+    return this.currentHref;
+  }
+
   get hrefAssignments(): number {
     return this.hrefAssignmentCount;
   }
 
+  get pushStateCalls(): number {
+    return this.pushStateCallCount;
+  }
+
+  get scrollToCalls(): number {
+    return this.scrollToCallCount;
+  }
+
   readonly history = {
-    pushState: () => {},
+    pushState: (...args: unknown[]) => this.pushState(...args),
     go: () => {},
   };
 
-  scrollTo(): void {}
+  scrollTo(): void {
+    this.scrollToCallCount++;
+  }
 
   addEventListener(): void {}
 
   removeEventListener(): void {}
+
+  protected pushState(...args: unknown[]): void {
+    const url = args[2];
+
+    this.pushStateCallCount++;
+
+    if (url !== undefined && url !== null) {
+      this.currentHref = new URL(String(url), this.currentHref).href;
+    }
+  }
 }
 
 /** API mock with a location object mutated by pushState, like a real window.location. */
@@ -245,7 +272,7 @@ describe('BrowserRouter', () => {
   });
 
   test('should not update router location on cross-origin navigation', () => {
-    const win = new CrossOriginApiMock('http://localhost/docs');
+    const win = new NavigationApiMock('http://localhost/docs');
     const router = new BrowserRouter();
     const spy = mock.fn();
 
@@ -258,12 +285,98 @@ describe('BrowserRouter', () => {
 
     expect(win.location.href).toBe('https://example.com/other');
     expect(win.hrefAssignments).toBe(1);
+    expect(win.pushStateCalls).toBe(0);
     expect(router.getLocation()).toEqual({
       pathname: '/docs',
       search: '',
       hash: '',
     });
     expect(spy.mock.callCount()).toBe(0);
+
+    disconnect();
+  });
+
+  test('should use SPA navigation for root with default basename', () => {
+    const win = new NavigationApiMock('https://krutoo.github.io/utils/main');
+    const router = new BrowserRouter();
+    const spy = mock.fn();
+
+    router.subscribe(spy);
+
+    const disconnect = router.connect({ api: win.api });
+    spy.mock.resetCalls();
+
+    router.navigate('/');
+
+    expect(win.hrefAssignments).toBe(0);
+    expect(win.pushStateCalls).toBe(1);
+    expect(win.href).toBe('https://krutoo.github.io/');
+    expect(router.getLocation().pathname).toBe('/');
+    expect(spy.mock.callCount()).toBe(1);
+
+    disconnect();
+  });
+
+  test('should use SPA navigation inside basename and full navigation outside it', () => {
+    const win = new NavigationApiMock('https://krutoo.github.io/showcase/customization');
+    const router = new BrowserRouter({ basename: '/showcase/' });
+    const spy = mock.fn();
+
+    router.subscribe(spy);
+
+    const disconnect = router.connect({ api: win.api });
+    spy.mock.resetCalls();
+
+    router.navigate('/showcase/options');
+
+    expect(win.hrefAssignments).toBe(0);
+    expect(win.pushStateCalls).toBe(1);
+    expect(win.href).toBe('https://krutoo.github.io/showcase/options');
+    expect(router.getLocation().pathname).toBe('/showcase/options');
+    expect(spy.mock.callCount()).toBe(1);
+
+    router.navigate('https://krutoo.github.io/utils');
+
+    expect(win.hrefAssignments).toBe(1);
+    expect(win.pushStateCalls).toBe(1);
+    expect(win.href).toBe('https://krutoo.github.io/utils');
+    expect(router.getLocation().pathname).toBe('/showcase/options');
+    expect(spy.mock.callCount()).toBe(1);
+
+    router.navigate('https://example.com/showcase/options');
+
+    expect(win.hrefAssignments).toBe(2);
+    expect(win.pushStateCalls).toBe(1);
+    expect(win.href).toBe('https://example.com/showcase/options');
+    expect(router.getLocation().pathname).toBe('/showcase/options');
+    expect(spy.mock.callCount()).toBe(1);
+
+    disconnect();
+  });
+
+  test('should do full navigation for basename root and prefix-like sibling path', () => {
+    const win = new NavigationApiMock('https://krutoo.github.io/showcase/customization');
+    const router = new BrowserRouter({ basename: 'showcase' });
+
+    const disconnect = router.connect({ api: win.api });
+
+    router.navigate('/showcase/');
+
+    expect(win.hrefAssignments).toBe(1);
+    expect(win.pushStateCalls).toBe(0);
+    expect(win.href).toBe('https://krutoo.github.io/showcase/');
+
+    router.navigate('/showcase');
+
+    expect(win.hrefAssignments).toBe(2);
+    expect(win.pushStateCalls).toBe(0);
+    expect(win.href).toBe('https://krutoo.github.io/showcase');
+
+    router.navigate('/showcase-v2');
+
+    expect(win.hrefAssignments).toBe(3);
+    expect(win.pushStateCalls).toBe(0);
+    expect(win.href).toBe('https://krutoo.github.io/showcase-v2');
 
     disconnect();
   });
