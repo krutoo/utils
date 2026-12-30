@@ -1,37 +1,25 @@
-import { CSSProperties, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { useDragAndDrop } from '@krutoo/utils/react-dom';
 import { DemoBanner } from '#components/demo-banner/demo-banner.tsx';
 import styles from './use-drag-and-drop-demo.m.css';
 
-function getStubPoint() {
-  return { x: 0, y: 0 };
-}
-
 function Draggable() {
   const ref = useRef<HTMLDivElement>(null);
-  const [grabbed, setGrabbed] = useState(false);
-  const [dragOffset, setDragOffset] = useState(getStubPoint);
 
   useDragAndDrop(ref, {
     onGrab(event) {
-      setGrabbed(true);
-      setDragOffset(event.offset);
+      event.target.style.position = 'absolute';
+      event.target.style.top = `${event.offset.y}px`;
+      event.target.style.left = `${event.offset.x}px`;
     },
     onMove(event) {
-      setDragOffset(event.offset);
+      event.target.style.top = `${event.offset.y}px`;
+      event.target.style.left = `${event.offset.x}px`;
     },
   });
 
-  const style: CSSProperties = grabbed
-    ? {
-        position: 'absolute',
-        top: `${dragOffset.y}px`,
-        left: `${dragOffset.x}px`,
-      }
-    : {};
-
   return (
-    <div ref={ref} className={styles.block} style={style}>
+    <div ref={ref} className={styles.block}>
       <span>
         This block is <b>draggable</b>
       </span>
